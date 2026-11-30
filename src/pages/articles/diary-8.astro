@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleTags from '../../components/ArticleTags.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import ArticleConnections from '../../components/ArticleConnections.astro';
+import { articles } from '../../data/articles';
+import '../../styles/journal.css';
+
+const article = articles.find(({ slug }) => slug === 'diary-8');
+if (!article) throw new Error('記事データが見つかりません。');
+---
+<BaseLayout title={`${article.title} | しゅうの物置`} description={article.excerpt} ogImage={article.image} ogImageAlt={article.imageAlt} type="article" publishedTime={article.publishedAt}>
+  <div class="journal-page journal-page--article">
+    <div class="journal-article__desk">
+      <div class="journal-article__inner">
+        <a class="journal-article__back" href="/articles/">← 記事一覧へ</a>
+        <article class="journal-article__paper">
+          <span class="journal-article__tape" aria-hidden="true"></span>
+          <header class="journal-article__header">
+            <span class="journal-eyebrow">WEEKLY NOTE / 08</span>
+            <h1>{article.title}</h1>
+            <div class="journal-article__meta">
+              <time datetime={article.publishedAt}>{article.publishedAt.replaceAll('-', '.')}</time>
+              <ArticleTags tags={article.tags} />
+            </div>
+            <p class="journal-article__lead">ついに３Dプリンターをぽちってしまいました。</p>
+          </header>
+          <div class="journal-article__body">
+            <section><h2><span class="journal-diary-date">11/24</span></h2>
+            <p>災害備蓄物資の受け取りをしました。B技一年で合計150食、水10箱。美研の方ごめんなさい。</p>
+            <figure class="journal-inline-photo"><img src="/images/articles/diary-8/supplies.jpg" alt="部室に積まれた災害備蓄のごはんと水の箱" width="1280" height="720" loading="lazy" /></figure>
+            <p>ラボ（東６号館）についていろいろしらべました。先輩にLINEで聞いたところ、３聞いたら２０くらい返ってきました。いやまぁありがたいんですけど逆に申し訳ない。</p>
+            </section>
+            <section><h2><span class="journal-diary-date">11/25</span></h2>
+            <p>ついに３Dプリンターをぽちってしまいました。たのしみ。</p>
+            <figure class="journal-inline-photo"><img src="/images/articles/diary-8/order.jpg" alt="3Dプリンターとフィラメントの注文画面" width="1080" height="2400" loading="lazy" /></figure>
+            </section>
+            <section><h2><span class="journal-diary-date">11/26</span></h2>
+            <p>部室でパソコンいじいじしてた日。学祭で展示した“視聴者”も、もはやただのモニターになってしまっています。来年の展示では単体で動く機能とG感知させて目を移動させる機能とかつけたいな。</p>
+            <figure class="journal-inline-photo"><img src="/images/articles/diary-8/clubroom.jpg" alt="部室でモニターとして使っている視聴者とパソコン" width="2364" height="1773" loading="lazy" /></figure>
+            </section>
+            <section><h2><span class="journal-diary-date">11/27</span></h2>
+            <p>おこのみやきの画像をテーマに、AI生成の画像について少し考えていました。一体街中の画像はなぜあんなふうになるのか…。あれがいいんですかね？まぁ価値観の問題ですが。一生相いれないんだろうな</p>
+            <figure class="journal-inline-photo"><img src="/images/articles/diary-8/okonomiyaki.jpg" alt="鉄板の上のおこのみやき" width="1448" height="1086" loading="lazy" /></figure>
+            <figure class="journal-inline-photo"><img src="/images/articles/diary-8/okonomiyaki-ai-1.jpg" alt="元の写真と比較したおこのみやきの画像" width="1448" height="1086" loading="lazy" /></figure>
+            <figure class="journal-inline-photo"><img src="/images/articles/diary-8/okonomiyaki-ai-2.jpg" alt="湯気と伸びるチーズが強調されたおこのみやきの画像" width="1672" height="941" loading="lazy" /></figure>
+            <p>On Goingのイベントに参加しました。木１の副学長の先生がやっていたもの。</p>
+            <p>参加している人が“大人”している大人ばかりであまり話せませんでしたが、付属中の先生と話すことができ連絡先も頂けたため満足。後日質問大量に送らせていただきます。</p>
+            <p>他にも、少し前にたまたまYoutubeで見た動画を制作している方とも出会えました。まぁいってよかったかな。学生だからということで大量にお菓子をもたされました。久々に若者扱いされた。</p>
+            <figure class="journal-inline-photo"><img src="/images/articles/diary-8/snacks.jpg" alt="イベントでいただいたお菓子" width="1773" height="2364" loading="lazy" /></figure>
+            </section>
+            <section><h2><span class="journal-diary-date">11/28</span></h2>
+            <p>ついに３Dプリンターが家に届きました。深夜にセットアップ始めましたが、意外と20分でおわりました。うち10分はネジを逆方向に回し続けていたのは秘密。</p>
+            <figure class="journal-inline-photo"><img src="/images/articles/diary-8/printer.jpg" alt="セットアップしたBambu Labの3Dプリンター" width="1773" height="2364" loading="lazy" /></figure>
+            <p>とりあえず船の印刷は成功したのでいろいろつくっていこうかな。</p>
+            </section>
+            <section><h2><span class="journal-diary-date">11/29</span></h2>
+            <p>とりあえずこのページのQRコードキーホルダーを印刷しました。結構いい感じ。</p>
+            <figure class="journal-inline-photo"><img src="/images/articles/diary-8/keychain.jpg" alt="かばんにつけた3DプリントのQRコードキーホルダー" width="2364" height="1773" loading="lazy" /></figure>
+            <p>ほかはネットに落ちてたおもちゃをいくつか印刷。普通に教材としていいな。とりあえず塾で試してみよう。</p>
+            <p>午後は美研の人とこしびへ。ルネサンス展してました。ただやっぱりああいうの見ても、美術史じゃなくてデザイン的なことが先に頭をよぎってしまう。あと人酔いしました。なんなんあの人の量。次にこしび行くなら平日かなぁ</p>
+            <p>夜はそのままサイゼに。同卓のうち3/4が1000円ガチャしました。前の人は炭水化物なしorライス大とライスの2択で苦しんでた。</p>
+            <figure class="journal-inline-photo"><img src="/images/articles/diary-8/gacha-1.jpg" alt="サイゼリヤ1000円ガチャの結果画面" width="1080" height="2400" loading="lazy" /></figure>
+            <figure class="journal-inline-photo"><img src="/images/articles/diary-8/gacha-2.jpg" alt="別のサイゼリヤ1000円ガチャの結果画面" width="1080" height="2400" loading="lazy" /></figure>
+            <p>そのまま渋谷駅まで歩き途中で集合写真撮影。掛け声のせいで宗教団体と間違われたら危なかったですね。（髭男爵のマネしてた）</p>
+            <p>そしてそのまま池袋の世界堂へ。美研の学内展用のキャンバスを買いました。S4で1200円弱。まぁいいか。</p>
+            <figure class="journal-inline-photo"><img src="/images/articles/diary-8/canvas.jpg" alt="キャンバスを買った世界堂の袋" width="2364" height="1773" loading="lazy" /></figure>
+            </section>
+            <section><h2><span class="journal-diary-date">11/30</span></h2>
+            <p>昨日の疲労で昼前まで寝てました。授業が四限からなので、部室へ行って作業進めようかと思ってましたがそのまま2時間寝てました。まぁ肉体的に疲れてたからね、しょうがないね。</p>
+            </section>
+            <p>何故かこの時期に新しいサークルに入ることになりそうな今日この頃です。そろそろ学校推薦とか総合型の結果が出る頃なので新入生をTwitterで捕捉していこうと思います。</p>
+          </div>
+        </article>
+        <ArticleConnections current={article} allArticles={articles} />
+        <a class="journal-article__back journal-article__back--bottom" href="/articles/">← 記事一覧へ戻る</a>
+      </div>
+    </div>
+    <SiteFooter />
+  </div>
+</BaseLayout>
+<style>
+  .journal-inline-photo { width: min(100%, 620px); margin: 24px auto; box-sizing: border-box; }
+  .journal-inline-photo img { display: block; width: auto; height: auto; max-width: 100%; max-height: 540px; margin-inline: auto; object-fit: contain; }
+</style>

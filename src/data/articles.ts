@@ -20,6 +20,16 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    slug: 'diary-8',
+    title: '日記#8',
+    excerpt: '３Dプリンターが届いたり、QRコードキーホルダーを印刷したり、美研の人とこしびへ行ったり。11/24〜11/30の日記です。',
+    publishedAt: '2026-11-30',
+    publicationOrder: 1,
+    tags: ['日記', '工作', '美術'],
+    image: '/images/articles/diary-8/snacks.jpg',
+    imageAlt: 'イベントでいただいたお菓子',
+  },
+  {
     slug: 'gakugei-freshman-guide',
     title: '新入生向け　学芸大の情報まとめ（とくに一年四月に必要な情報！）',
     excerpt: '東京学芸大学の新入生へ。B技での経験をもとに、先輩の探し方、履修登録、空きコマ、サークルやバイトの話をまとめました。',
