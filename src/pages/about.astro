@@ -9,44 +9,43 @@ import '../styles/about.css';
   <div class="about-page">
     <section class="about-hero" aria-labelledby="about-title">
       <div class="about-hero__inner">
-        <div class="about-hero__polaroid" aria-hidden="true"><div class="photo-tile photo-tile--book"></div><span>Good days.</span></div>
-        <span class="about-hero__tape" aria-hidden="true"></span>
         <div class="about-hero__paper">
           <div class="about-hero__text">
             <span class="about-hero__eyebrow">01 / ABOUT</span>
             <h1 id="about-title">私について</h1>
-            <p>{profile.intro}</p>
-            <span class="about-hero__note-label">{profile.note}</span>
+            <p id="profile-academic-year" data-enrollment-year={profile.enrollmentYear}>{profile.intro}</p>
+            <span class="about-hero__note-label">{profile.motto}</span>
           </div>
-          <img src="/images/person-cat.webp" alt="後ろ姿の人物と猫のペン画" />
+          <img class="about-hero__viewer" src="/images/art-viewer.jpg" alt="青い画面に眠った表情が映るテレビヘッド「視聴者」をかぶった人物" width="1600" height="1066" />
         </div>
-        <div class="about-hero__note" aria-hidden="true">a little<br />about me <span>✳</span></div>
       </div>
     </section>
 
     <div class="about-content">
       <div class="about-content__inner">
         <section class="about-likes" aria-labelledby="likes-title">
-          <div class="about-section-title"><span>02</span><h2 id="likes-title">好きなもの・好きなこと</h2></div>
-          <div class="about-likes__grid">
-            {profile.likes.map((item, index) => <article class="about-like-card">
-              <div class:list={['about-like-card__image','photo-tile',`photo-tile--${item.photo}`]} role="img" aria-label={item.imageAlt}></div>
-              <span class="about-like-card__num">0{index + 1}</span>
-              <h3>{item.title}</h3>
-              <p>{item.caption}</p>
-              <p class="about-like-card__detail">{item.detail}</p>
-            </article>)}
-          </div>
+          <div class="about-section-title"><span>02</span><h2 id="likes-title">趣味と興味</h2></div>
+          <ul class="about-facts">
+            <li><strong>趣味</strong>　{profile.hobbies}</li>
+            <li><strong>興味分野</strong>　{profile.interests}</li>
+          </ul>
         </section>
 
         <section class="about-explore" aria-labelledby="explore-title">
-          <div class="about-section-title"><span>03</span><h2 id="explore-title">作ったものを覗いてみる</h2></div>
+          <div class="about-section-title"><span>03</span><h2 id="explore-title">代表作</h2></div>
+          <p>{profile.motto}をテーマに、いろいろなものを作るのが好きです。</p>
+          <ul class="about-works">
+            {profile.works.map((work) => <li>
+              <a href={work.href}>{work.title}</a>
+              <p>{work.description}</p>
+            </li>)}
+          </ul>
           <div class="about-explore__links">
             <a class="about-explore__paper" href="/works/"><span>WORKS</span><strong>作ったもの</strong><span class="about-explore__arrow" aria-hidden="true">→</span></a>
             <a class="about-explore__paper" href="/photos/"><span>GALLERY</span><strong>フォト／アートギャラリー</strong><span class="about-explore__arrow" aria-hidden="true">→</span></a>
           </div>
           <div class="about-explore__social">
-            <p>もっと私について知りたければ、こちらにも。</p>
+            <p>各種SNS</p>
             <div class="about-explore__stickers">
               {profile.socials.map((item) => <a class="about-explore__sticker" href={item.href} target="_blank" rel="noopener noreferrer" aria-label={`${item.name}のプロフィールを新しいタブで開く`}>
                 <SocialIcon kind={item.icon} />
@@ -54,7 +53,7 @@ import '../styles/about.css';
                 <span class="about-explore__external" aria-hidden="true">↗</span>
               </a>)}
             </div>
-            <p class="about-explore__contact">連絡はXまたはInstagramのDMから。</p>
+            <p class="about-explore__contact">連絡はメール、SNSのDMまで<br /><a href="mailto:hiiragisyuto8974@gmail.com">hiiragisyuto8974@gmail.com</a></p>
           </div>
         </section>
 
@@ -64,3 +63,52 @@ import '../styles/about.css';
     <SiteFooter />
   </div>
 </BaseLayout>
+<script is:inline>
+  (() => {
+    const intro = document.querySelector('#profile-academic-year');
+    const enrollmentYear = Number(intro.dataset.enrollmentYear);
+    const japanDate = new Intl.DateTimeFormat('ja-JP', {
+      timeZone: 'Asia/Tokyo',
+      year: 'numeric',
+      month: 'numeric',
+    });
+
+    const updateAcademicYear = () => {
+      const parts = japanDate.formatToParts(new Date());
+      const year = Number(parts.find((part) => part.type === 'year').value);
+      const month = Number(parts.find((part) => part.type === 'month').value);
+      const grade = year - enrollmentYear + (month >= 4 ? 1 : 0);
+
+      if (grade >= 1 && grade <= 4) {
+        intro.textContent = `某教育系大学の学部${grade}年。`;
+      } else if (grade > 4) {
+        intro.textContent = `某教育系大学に${enrollmentYear}年4月入学。`;
+      }
+    };
+
+    updateAcademicYear();
+    window.addEventListener('pageshow', updateAcademicYear);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) updateAcademicYear();
+    });
+  })();
+</script>
+<style>
+  .about-hero__paper img.about-hero__viewer {
+    width: 33%;
+    height: auto;
+    right: 5%;
+    bottom: 15%;
+    border: 6px solid #fffdf8;
+    box-shadow: 0 4px 12px #3c321e35;
+    transform: rotate(2deg);
+  }
+  @media (max-width: 590px) {
+    .about-hero__paper img.about-hero__viewer { width: 53%; right: 8%; bottom: 8%; }
+  }
+  .about-facts { padding-inline-start: 1.4em; line-height: 1.9; }
+  .about-works { padding-inline-start: 1.4em; line-height: 1.9; }
+  .about-works a { color: #2e648f; font-weight: 700; text-underline-offset: 3px; }
+  .about-works li + li { margin-top: 10px; }
+  .about-works p { margin: 0; }
+</style>

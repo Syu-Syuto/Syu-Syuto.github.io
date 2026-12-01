@@ -1,7 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import JournalCard from '../components/JournalCard.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import { articles } from '../data/articles';
+import { articles, getRecentArticles } from '../data/articles';
 import { getHomeUpdates } from '../data/updates';
 
 const cards = [
@@ -12,6 +13,7 @@ const cards = [
 ];
 
 const notices = getHomeUpdates(articles, 3);
+const recentArticles = getRecentArticles(articles.filter((article) => !article.draft), 5);
 ---
 <BaseLayout description="しゅうの物置。つくったり、調べたり、まとめたり。">
   <div class="reference-home">
@@ -26,13 +28,13 @@ const notices = getHomeUpdates(articles, 3);
           <span>Good tools,<br />Good days.</span>
         </div>
         <span class="desk-hero__masking desk-hero__masking--left" aria-hidden="true"></span>
-        <span class="desk-hero__masking desk-hero__masking--right" aria-hidden="true"></span>
         <div class="desk-hero__paper">
           <div class="desk-hero__copy">
             <h1 id="hero-title">しゅうの物置</h1>
             <p class="desk-hero__lead">つくったり、調べたり、まとめたり。</p>
             <p class="desk-hero__intro">大学生活で役立つこと、<br />自分の興味のあること、<br />作ったものなどを、気ままに置いていく場所です。</p>
             <a class="blue-button" href="/about/">私について <span aria-hidden="true">→</span></a>
+            <div style="margin-top: 10px;"><a class="blue-button" href="/about-site/">物置について <span aria-hidden="true">→</span></a></div>
           </div>
           <p class="desk-hero__aside">「ないなら、作ろう。」</p>
           <img class="desk-hero__drawing" src="/images/hero-cat-mage-painted.webp" alt="右を指差す、長い耳と赤と金で装飾された衣装の黒猫" />
@@ -61,6 +63,16 @@ const notices = getHomeUpdates(articles, 3);
         </a>)}
       </section>
 
+      <section class="journal-list home-articles" aria-labelledby="home-articles-title">
+        <div class="journal-list__inner">
+          <div class="journal-section-title"><h2 id="home-articles-title">最新の記事</h2></div>
+          {recentArticles.map((article, index) => <JournalCard article={article} index={index} />)}
+          <div class="home-articles__actions">
+            <a class="blue-button" href="/articles/">もっと読む <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+
       <section class="desk-bottom" aria-label="お知らせとメモ">
         <div class="notice-paper">
           <span class="notice-paper__tape" aria-hidden="true"></span>
@@ -79,6 +91,8 @@ const notices = getHomeUpdates(articles, 3);
   </div>
 </BaseLayout>
 <style>
+  .home-articles { min-height: 0; background: transparent; }
+  .home-articles__actions { margin-top: 28px; text-align: center; }
   .desk-hero__rss { display: flex; flex-direction: column; justify-content: center; gap: .6em; text-decoration: none; }
   .desk-hero__rss { align-items: center; padding-inline: 8px; gap: .2em; }
   .desk-hero__rss svg { width: 3.6em; height: 3.6em; max-width: 100%; color: #9c603a; flex-shrink: 1; min-height: 0; }

@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import '../styles/journal.css';
+---
+
+<BaseLayout title="このサイトについて | しゅうの物置" description="しゅうの物置に置いているものと、このサイトを作った理由について。">
+  <div class="journal-article__desk">
+    <div class="journal-article__inner">
+      <a class="journal-article__back" href="/">← ホームに戻る</a>
+      <div class="journal-article__paper">
+        <span class="journal-article__tape" aria-hidden="true"></span>
+        <header class="journal-article__header">
+          <h1>このサイトについて</h1>
+        </header>
+        <div class="journal-article__body">
+          <section>
+            <h2>物置に置いているもの</h2>
+            <p>たぶん一番近い形式は Bliki（Wikilog、wog など）です。まあ、そのわりにはブログの側面が強すぎる気もしますが。</p>
+            <p><a href="/articles/">日記</a>を書いたり、<a href="/works/">作ったツールやサイト</a>を公開したりしています。<a href="/photos/">ギャラリー</a>には、写真や美術作品などを置いていきます。日記は週1回をめやすに公開していきたいです。</p>
+          </section>
+          <section>
+            <h2>物置を作った理由</h2>
+            <p>大学に入っていろいろなことを考えたり、簡単なツールを作ったりしているうちに、公開場所がかなり散らかってしまいました。GitHub や Scrapbox に載せたり、Google Drive でファイルを直接配ったり。そういうものをひとまとめに置ける、物置のような場所が欲しかったのが、このサイトを作った理由です。</p>
+            <p>あと、当時先輩の Bliki を見つけて、単純に面白そうだったので。</p>
+          </section>
+          <section>
+            <h2>サイト制作と AI</h2>
+            <p>このサイトは基本的にバイブコーディングで作っています。<strong>記事の本文はすべて私の言葉で書いています</strong>。誤字の修正に AI を使ったり、危険な作業について AI に指摘されて注意書きを追記したりしたことはあります。<a href="/articles/diary-1/">ブラウン管テレビの分解</a>がいい例です。</p>
+            <p>サイトには今のところ AI で生成した画像もありますが、2027年春までにゼロにするのが目標です。</p>
+          </section>
+          <section>
+            <h2>隠しページ</h2>
+            <p>隠しサイトのようなものもいくつか用意しているので、よければ探してみてください。ヒントを出すとするなら、URL をいじってみるといいかも。GitHubを直接覗くのはちょっとずるい。</p>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+  <SiteFooter />
+</BaseLayout>
