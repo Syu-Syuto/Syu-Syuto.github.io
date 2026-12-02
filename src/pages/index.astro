@@ -13,7 +13,9 @@ const cards = [
 ];
 
 const notices = getHomeUpdates(articles, 3);
-const recentArticles = getRecentArticles(articles.filter((article) => !article.draft), 5);
+const publishedArticles = articles.filter((article) => !article.draft);
+const recentArticles = getRecentArticles(publishedArticles, 5);
+const freshmanGuide = publishedArticles.find((article) => article.slug === 'gakugei-freshman-guide');
 ---
 <BaseLayout description="しゅうの物置。つくったり、調べたり、まとめたり。">
   <div class="reference-home">
@@ -66,7 +68,11 @@ const recentArticles = getRecentArticles(articles.filter((article) => !article.d
       <section class="journal-list home-articles" aria-labelledby="home-articles-title">
         <div class="journal-list__inner">
           <div class="journal-section-title"><h2 id="home-articles-title">最新の記事</h2></div>
-          {recentArticles.map((article, index) => <JournalCard article={article} index={index} />)}
+          <div id="home-article-cards">
+            {recentArticles.map((article, index) => <JournalCard article={article} index={index} />)}
+            {freshmanGuide && !recentArticles.includes(freshmanGuide) &&
+              <JournalCard article={freshmanGuide} index={recentArticles.length} hidden />}
+          </div>
           <div class="home-articles__actions">
             <a class="blue-button" href="/articles/">もっと読む <span aria-hidden="true">→</span></a>
           </div>
@@ -90,6 +96,34 @@ const recentArticles = getRecentArticles(articles.filter((article) => !article.d
     <SiteFooter />
   </div>
 </BaseLayout>
+<script is:inline>
+  (() => {
+    const list = document.querySelector('#home-article-cards');
+    const cards = [...list.children];
+    const guide = cards.find((card) => card.querySelector('a').pathname
+      .split('/').includes('gakugei-freshman-guide'));
+    if (!guide) return;
+
+    const japanMonth = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Tokyo', month: 'numeric' });
+    const updatePinnedArticle = () => {
+      const month = Number(japanMonth.format(new Date()));
+      const pinned = month === 12 || month <= 5;
+      const order = pinned ? [guide, ...cards.filter((card) => card !== guide)] : cards;
+      list.append(...order);
+      order.forEach((card, index) => {
+        card.hidden = index >= 5;
+        card.querySelector('.journal-card__number').textContent =
+          pinned && card === guide ? '固定' : String(index + 1).padStart(2, '0');
+      });
+    };
+
+    updatePinnedArticle();
+    window.addEventListener('pageshow', updatePinnedArticle);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) updatePinnedArticle();
+    });
+  })();
+</script>
 <style>
   .home-articles { min-height: 0; background: transparent; }
   .home-articles__actions { margin-top: 28px; text-align: center; }

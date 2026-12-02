@@ -3,65 +3,61 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import SocialIcon from '../components/SocialIcon.astro';
 import { profile } from '../data/profile';
+import '../styles/journal.css';
 import '../styles/about.css';
 ---
 <BaseLayout title="私について | しゅうの物置" description="しゅうの物置の管理人について。">
-  <div class="about-page">
-    <section class="about-hero" aria-labelledby="about-title">
-      <div class="about-hero__inner">
-        <div class="about-hero__paper">
-          <div class="about-hero__text">
-            <span class="about-hero__eyebrow">01 / ABOUT</span>
-            <h1 id="about-title">私について</h1>
+  <div class="journal-article__desk">
+    <div class="journal-article__inner">
+      <a class="journal-article__back" href="/">← ホームに戻る</a>
+      <div class="journal-article__paper">
+        <header class="journal-article__header about-intro">
+          <div>
+            <h1>私について</h1>
             <p id="profile-academic-year" data-enrollment-year={profile.enrollmentYear}>{profile.intro}</p>
-            <span class="about-hero__note-label">{profile.motto}</span>
           </div>
-          <img class="about-hero__viewer" src="/images/art-viewer.jpg" alt="青い画面に眠った表情が映るテレビヘッド「視聴者」をかぶった人物" width="1600" height="1066" />
+          <img class="about-viewer" src="/images/art-viewer.jpg" alt="青い画面に眠った表情が映るテレビヘッド「視聴者」をかぶった人物" width="1600" height="1066" />
+        </header>
+        <div class="journal-article__body">
+          <section class="about-likes" aria-labelledby="likes-title">
+            <h2 id="likes-title">趣味と興味</h2>
+            <ul class="about-facts">
+              <li><strong>趣味</strong>　{profile.hobbies}</li>
+              <li><strong>興味分野</strong>　{profile.interests}</li>
+            </ul>
+          </section>
+
+          <section aria-labelledby="explore-title">
+            <h2 id="explore-title">代表作</h2>
+            <p>{profile.motto}をテーマに、いろいろなものを作るのが好きです。</p>
+            <ul class="about-works">
+              {profile.works.map((work) => <li>
+                <a href={work.href}>{work.title}</a>
+                <p>{work.description}</p>
+              </li>)}
+            </ul>
+            <div class="about-explore__links">
+              <a class="about-explore__paper" href="/works/"><span>WORKS</span><strong>作ったもの</strong><span class="about-explore__arrow" aria-hidden="true">→</span></a>
+              <a class="about-explore__paper" href="/photos/"><span>GALLERY</span><strong>フォト／アートギャラリー</strong><span class="about-explore__arrow" aria-hidden="true">→</span></a>
+            </div>
+            <div class="about-explore__social">
+              <p>各種SNS</p>
+              <div class="about-explore__stickers">
+                {profile.socials.map((item) => <a class="about-explore__sticker" href={item.href} target="_blank" rel="noopener noreferrer" aria-label={`${item.name}のプロフィールを新しいタブで開く`}>
+                  <SocialIcon kind={item.icon} />
+                  <span><strong>{item.name}</strong><small>{item.description}</small></span>
+                  <span class="about-explore__external" aria-hidden="true">↗</span>
+                </a>)}
+              </div>
+              <p class="about-explore__contact">連絡はメール、SNSのDMまで<br /><a href="mailto:hiiragisyuto8974@gmail.com">hiiragisyuto8974@gmail.com</a></p>
+            </div>
+          </section>
+
         </div>
       </div>
-    </section>
-
-    <div class="about-content">
-      <div class="about-content__inner">
-        <section class="about-likes" aria-labelledby="likes-title">
-          <div class="about-section-title"><span>02</span><h2 id="likes-title">趣味と興味</h2></div>
-          <ul class="about-facts">
-            <li><strong>趣味</strong>　{profile.hobbies}</li>
-            <li><strong>興味分野</strong>　{profile.interests}</li>
-          </ul>
-        </section>
-
-        <section class="about-explore" aria-labelledby="explore-title">
-          <div class="about-section-title"><span>03</span><h2 id="explore-title">代表作</h2></div>
-          <p>{profile.motto}をテーマに、いろいろなものを作るのが好きです。</p>
-          <ul class="about-works">
-            {profile.works.map((work) => <li>
-              <a href={work.href}>{work.title}</a>
-              <p>{work.description}</p>
-            </li>)}
-          </ul>
-          <div class="about-explore__links">
-            <a class="about-explore__paper" href="/works/"><span>WORKS</span><strong>作ったもの</strong><span class="about-explore__arrow" aria-hidden="true">→</span></a>
-            <a class="about-explore__paper" href="/photos/"><span>GALLERY</span><strong>フォト／アートギャラリー</strong><span class="about-explore__arrow" aria-hidden="true">→</span></a>
-          </div>
-          <div class="about-explore__social">
-            <p>各種SNS</p>
-            <div class="about-explore__stickers">
-              {profile.socials.map((item) => <a class="about-explore__sticker" href={item.href} target="_blank" rel="noopener noreferrer" aria-label={`${item.name}のプロフィールを新しいタブで開く`}>
-                <SocialIcon kind={item.icon} />
-                <span><strong>{item.name}</strong><small>{item.description}</small></span>
-                <span class="about-explore__external" aria-hidden="true">↗</span>
-              </a>)}
-            </div>
-            <p class="about-explore__contact">連絡はメール、SNSのDMまで<br /><a href="mailto:hiiragisyuto8974@gmail.com">hiiragisyuto8974@gmail.com</a></p>
-          </div>
-        </section>
-
-        <div class="about-back"><a href="/">← トップページへ戻る</a></div>
-      </div>
     </div>
-    <SiteFooter />
   </div>
+  <SiteFooter />
 </BaseLayout>
 <script is:inline>
   (() => {
@@ -94,17 +90,11 @@ import '../styles/about.css';
   })();
 </script>
 <style>
-  .about-hero__paper img.about-hero__viewer {
-    width: 33%;
-    height: auto;
-    right: 5%;
-    bottom: 15%;
-    border: 6px solid #fffdf8;
-    box-shadow: 0 4px 12px #3c321e35;
-    transform: rotate(2deg);
-  }
+  .about-intro { display: grid; grid-template-columns: 1fr minmax(0, 36%); align-items: center; gap: 24px; }
+  .about-viewer { display: block; width: 100%; height: auto; border: 6px solid #fffdf8; box-shadow: 0 4px 12px #3c321e35; }
   @media (max-width: 590px) {
-    .about-hero__paper img.about-hero__viewer { width: 53%; right: 8%; bottom: 8%; }
+    .about-intro { grid-template-columns: 1fr; gap: 12px; }
+    .about-viewer { max-width: 300px; }
   }
   .about-facts { padding-inline-start: 1.4em; line-height: 1.9; }
   .about-works { padding-inline-start: 1.4em; line-height: 1.9; }
