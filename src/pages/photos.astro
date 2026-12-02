@@ -105,7 +105,9 @@ const formatCaptureDate = (date: string) => date.replaceAll('-', '.');
     <dialog class="gallery-lightbox" id="gallery-lightbox" aria-labelledby="gallery-lightbox-title">
       <button class="gallery-lightbox__close" type="button" data-lightbox-close aria-label="拡大表示を閉じる">閉じる <span aria-hidden="true">×</span></button>
       <figure>
-        <img id="gallery-lightbox-image" alt="" />
+        <div id="gallery-lightbox-image"></div>
+        <p id="gallery-lightbox-status" role="status"></p>
+        <button class="gallery-lightbox__retry" id="gallery-lightbox-retry" type="button" hidden>再試行</button>
         <figcaption>
           <h2 id="gallery-lightbox-title"></h2>
           <time id="gallery-lightbox-date"></time>
@@ -128,19 +130,47 @@ const formatCaptureDate = (date: string) => date.replaceAll('-', '.');
     });
 
     const lightbox = document.querySelector<HTMLDialogElement>('#gallery-lightbox');
-    const lightboxImage = document.querySelector<HTMLImageElement>('#gallery-lightbox-image');
+    const lightboxImage = document.querySelector<HTMLElement>('#gallery-lightbox-image');
     const lightboxTitle = document.querySelector<HTMLElement>('#gallery-lightbox-title');
     const lightboxDate = document.querySelector<HTMLTimeElement>('#gallery-lightbox-date');
     const lightboxComment = document.querySelector<HTMLElement>('#gallery-lightbox-comment');
+    const lightboxStatus = document.querySelector<HTMLElement>('#gallery-lightbox-status');
+    const retry = document.querySelector<HTMLButtonElement>('#gallery-lightbox-retry');
     let activePhotoButton: HTMLButtonElement | null = null;
     let previousOverflow = '';
+    let requestId = 0;
+
+    async function loadFullPhoto(button: HTMLButtonElement) {
+      const src = button.dataset.photoSrc;
+      if (!src || !lightbox || !lightboxImage || !lightboxStatus || !retry) return;
+
+      const currentRequest = ++requestId;
+      const fullImage = new Image();
+      fullImage.alt = button.dataset.photoAlt ?? '';
+      retry.hidden = true;
+      lightboxStatus.textContent = '高画質版を読み込み中…';
+      fullImage.src = src;
+      try {
+        await fullImage.decode();
+        if (currentRequest !== requestId || !lightbox.open) return;
+        lightboxImage.replaceChildren(fullImage);
+        lightboxStatus.textContent = '';
+      } catch {
+        if (currentRequest !== requestId || !lightbox.open) return;
+        lightboxStatus.textContent = '高画質版を読み込めませんでした。';
+        retry.hidden = false;
+      }
+    }
 
     document.querySelectorAll<HTMLButtonElement>('[data-enlarge-photo]').forEach((button) => {
       button.addEventListener('click', () => {
-        if (!lightbox || !lightboxImage || !lightboxTitle || !lightboxDate || !lightboxComment) return;
+        const thumbnail = button.querySelector('img');
+        if (!lightbox || !lightboxImage || !lightboxTitle || !lightboxDate || !lightboxComment || !thumbnail) return;
         activePhotoButton = button;
-        lightboxImage.src = button.dataset.photoSrc ?? '';
-        lightboxImage.alt = button.dataset.photoAlt ?? '';
+        const preview = new Image();
+        preview.alt = thumbnail.alt;
+        preview.src = thumbnail.currentSrc || thumbnail.src;
+        lightboxImage.replaceChildren(preview);
         lightboxTitle.textContent = button.dataset.photoTitle ?? '';
         lightboxDate.dateTime = button.dataset.photoDate ?? '';
         lightboxDate.textContent = (button.dataset.photoDate ?? '').replaceAll('-', '.');
@@ -150,9 +180,13 @@ const formatCaptureDate = (date: string) => date.replaceAll('-', '.');
         previousOverflow = document.body.style.overflow;
         document.body.style.overflow = 'hidden';
         lightbox.showModal();
+        void loadFullPhoto(button);
       });
     });
 
+    retry?.addEventListener('click', () => {
+      if (activePhotoButton) void loadFullPhoto(activePhotoButton);
+    });
     lightbox?.querySelector<HTMLButtonElement>('[data-lightbox-close]')?.addEventListener('click', () => lightbox.close());
     lightbox?.addEventListener('click', (event) => {
       if (event.target !== lightbox) return;
@@ -160,8 +194,14 @@ const formatCaptureDate = (date: string) => date.replaceAll('-', '.');
       if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) lightbox.close();
     });
     lightbox?.addEventListener('close', () => {
+      if (lightbox.open) return;
+      requestId++;
+      lightboxImage?.replaceChildren();
+      if (lightboxStatus) lightboxStatus.textContent = '';
+      if (retry) retry.hidden = true;
       document.body.style.overflow = previousOverflow;
       activePhotoButton?.focus();
+      activePhotoButton = null;
     });
   </script>
 </BaseLayout>
