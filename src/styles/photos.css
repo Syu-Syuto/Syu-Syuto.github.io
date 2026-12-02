@@ -63,7 +63,7 @@
 .gallery-lightbox figure{margin:0}
 .gallery-lightbox img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100dvh - 200px);margin:auto;object-fit:contain}
 .gallery-lightbox figcaption{text-align:center;padding:12px 8px 0}
-#gallery-lightbox-status:not(:empty){text-align:center;color:#526577;padding-top:6px}
+#gallery-lightbox-status{text-align:center;color:#526577;padding-top:6px;line-height:1.5;min-height:calc(1.5em + 6px);box-sizing:border-box}
 .gallery-lightbox__retry:not([hidden]){display:block;margin:8px auto 0;padding:4px 12px;font:inherit;cursor:pointer}
 .gallery-lightbox h2{font-family:"UD Digi Kyokasho NP-R","YuKyokasho","Yu Mincho",serif;font-size:1.35rem;line-height:1.4;margin:0}
 .gallery-lightbox time{display:block;color:#687887;font:700 .76rem Georgia,serif;letter-spacing:.1em;margin:4px 0 0}
