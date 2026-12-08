@@ -25,6 +25,19 @@ if (!article) throw new Error('記事データが見つかりません。');
           <p class="roadmap-updated">最終更新：<time datetime={roadmap.updated}>{roadmap.updated.replaceAll('-', '.')}</time></p>
         </header>
         <div class="journal-article__body roadmap-content" id="roadmap-root">
+          <section aria-labelledby="roadmap-goals-title">
+            <h2 id="roadmap-goals-title">目標（ざっくり）</h2>
+            <p>私と同じくらい生成AIを活用できる人を増やすこと。なお、私も情報科ではなく、そこまで詳しいわけではありません。</p>
+            <h3>課題</h3>
+            <p>AIと一緒に調査・資料作成・ツール制作を試し、最後に自分の生活の困りごとを一つ解決する。（大学の提出課題や講義資料は使わない）</p>
+            <h3>到達目標</h3>
+            <ul>
+              <li>目的に合うAIの機能を選び、相談しながら作業を進められる。</li>
+              <li>実際に使えるものを完成させ、誤りや動作を自分で確かめられる。</li>
+              <li>学んだ使い方を、別の困りごとにも応用できる。</li>
+              <li>AIを盲信せず、できることとできないことを見極められる。</li>
+            </ul>
+          </section>
           <section class="roadmap-start" aria-labelledby="roadmap-start-title">
             <span class="roadmap-label">ここから始める</span>
             <h2 id="roadmap-start-title">公開URLを、目の前のAIに貼る</h2>
