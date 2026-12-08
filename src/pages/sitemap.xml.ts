@@ -21,7 +21,7 @@ export const GET: APIRoute = ({ site }) => {
   const siteUrl = site ?? new URL('https://syu-syuto.github.io');
   const staticEntries: Array<{ path: string; lastmod?: string }> = staticPages.map((path) => ({ path }));
   const articleEntries = articles
-    .filter((article) => !article.draft)
+    .filter((article) => !article.draft && !article.unlisted)
     .map((article) => ({
       path: `/articles/${article.slug}/`,
       lastmod: article.publishedAt,

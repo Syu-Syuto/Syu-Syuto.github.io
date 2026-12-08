@@ -1,0 +1,49 @@
+.roadmap-page .journal-article__inner { max-width: 1080px; }
+.roadmap-page .journal-article__paper { padding-inline: clamp(22px,6vw,76px); }
+.roadmap-subtitle { color: #485d71; line-height: 1.8; }
+.roadmap-updated { margin-bottom: 0; color: #53677a; font-size: .9rem; }
+.roadmap-content { overflow-wrap: anywhere; }
+.roadmap-content h2 { scroll-margin-top: 100px; line-height: 1.6; }
+.roadmap-content h3 { margin: 27px 0 12px; line-height: 1.65; font-size: 1.1rem; color: #304e62; }
+.roadmap-content ul,.roadmap-content ol { padding-left: 1.6rem; line-height: 1.95; }
+.roadmap-content li + li { margin-top: .7rem; }
+.roadmap-content a { color: #285d7c; text-underline-offset: 3px; }
+.roadmap-content a:focus-visible,.roadmap-content summary:focus-visible { outline: 3px solid #b87537; outline-offset: 4px; }
+.roadmap-start,.roadmap-progress,.roadmap-milestone { background: #edf2f1; border: 1px solid #afc5c6; padding: clamp(18px,4vw,28px); border-radius: 5px; }
+.roadmap-label { font-size: .85rem; color: #4e675f; letter-spacing: .06em; font-weight: 700; }
+.roadmap-content .roadmap-source-note { font-size: .9rem; color: #526779; }
+.roadmap-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 20px 0; }
+.roadmap-content button,.roadmap-actions>a { padding: 12px 16px; min-height: 44px; border: 1px solid #527781; background: #fffefa; border-radius: 4px; color: #234b58; font: inherit; font-size: .95rem; font-weight: 700; line-height: 1.5; text-align: left; cursor: pointer; }
+.roadmap-actions button:first-child { background: #315e6b; color: #fff; }
+.roadmap-content button:hover:not(:disabled),.roadmap-actions>a:hover { box-shadow: 0 2px 6px #24425230; }
+.roadmap-content button:focus-visible,.roadmap-content input:focus-visible,.roadmap-content textarea:focus-visible { outline: 3px solid #b87537; outline-offset: 3px; }
+.roadmap-content button:disabled { opacity: .6; cursor: default; }
+.roadmap-content pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 18px; font: .9rem/1.9 ui-monospace,monospace; background: #fff; border: 1px solid #bdccd1; max-height: 560px; overflow-y: auto; }
+.roadmap-content summary { padding: 12px 0; cursor: pointer; font-weight: 700; line-height: 1.7; }
+.roadmap-content details p { margin-top: 12px; }
+.roadmap-toc ol { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+.roadmap-toc li + li { margin: 0; }
+.roadmap-toc a { display: block; padding: 12px 14px; background: #fff; border: 1px solid #c4d1d3; border-radius: 3px; line-height: 1.6; }
+.roadmap-toc a span { display: block; color: #566f76; font-size: .88rem; }
+.roadmap-content .roadmap-chapter { padding-top: 24px; margin-top: 48px; border-top: 2px solid #b5c8ca; scroll-margin-top: 80px; }
+.roadmap-practice { margin: 24px 0; padding: 18px 22px; background: #f1eddf; border-left: 4px solid #a88c4b; }
+.roadmap-practice h3:first-child { margin-top: 0; }
+.roadmap-checklist { list-style: none; padding-left: 0 !important; }
+.roadmap-checklist label,.roadmap-task { display: flex; align-items: flex-start; gap: 12px; line-height: 1.9; cursor: pointer; padding: 8px 0; }
+.roadmap-content input[type=checkbox] { width: 20px; height: 20px; flex: 0 0 20px; margin: .35rem 0 0; accent-color: #315e6b; }
+.roadmap-checklist input:checked+span { color: #52675c; }
+.roadmap-alternative { padding: 16px 20px; border-left: 3px solid #90aaba; background: #f3f6f7; }
+.roadmap-alternative h3 { margin-top: 0; }
+.roadmap-alternative p:last-child { margin-bottom: 0; }
+.roadmap-content progress { display: block; width: 100%; height: 18px; accent-color: #315e6b; margin: 10px 0 16px; }
+.roadmap-content textarea { width: 100%; box-sizing: border-box; padding: 12px; border: 1px solid #9cafb4; border-radius: 3px; font: inherit; font-size: 1rem; line-height: 1.8; resize: vertical; background: #fffefa; }
+.roadmap-progress>label { display: block; margin: 18px 0 9px; font-weight: 700; }
+.roadmap-feedback { min-height: 1.5em; color: #315e6b; }
+.roadmap-top { display: inline-block; margin-top: 12px; font-size: .9rem; }
+.roadmap-table { overflow-x: auto; }
+.roadmap-table table { width: 100%; border-collapse: collapse; line-height: 1.8; }
+.roadmap-table caption { text-align: left; font-weight: 700; padding-bottom: 12px; }
+.roadmap-table th,.roadmap-table td { padding: 12px; text-align: left; border: 1px solid #b9cbce; vertical-align: top; }
+.roadmap-table th { background: #e8eeee; min-width: 4.5em; }
+@media(max-width:600px) { .roadmap-toc ol { grid-template-columns: 1fr; } .roadmap-actions { align-items: stretch; flex-direction: column; } .roadmap-content button,.roadmap-actions>a { width: 100%; box-sizing: border-box; } .roadmap-practice { padding: 16px; } }
+@media print { .roadmap-content button,.roadmap-actions,.roadmap-progress,.roadmap-feedback,.roadmap-top,#roadmap-copy-fallback { display: none; } .roadmap-page .journal-article__paper { box-shadow: none; } .roadmap-content details { display: block; } }

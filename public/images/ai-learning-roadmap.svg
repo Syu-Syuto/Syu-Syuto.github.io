@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1312" height="900" viewBox="0 0 1312 900">
+  <rect width="1312" height="900" fill="#e9eeeb"/>
+  <rect x="88" y="74" width="1136" height="752" rx="12" fill="#fffefa" stroke="#b4c7c9" stroke-width="3"/>
+  <g fill="none" stroke="#315e6b" stroke-width="6" stroke-linecap="round"><path d="M212 612H414V494H616V376H818V258H1090"/></g>
+  <g fill="#fffefa" stroke="#315e6b" stroke-width="6"><circle cx="212" cy="612" r="20"/><circle cx="414" cy="494" r="20"/><circle cx="616" cy="376" r="20"/><circle cx="818" cy="258" r="20"/><circle cx="1090" cy="258" r="20"/></g>
+  <g fill="#315e6b" font-family="'Yu Gothic',sans-serif"><text x="158" y="192" font-size="34" letter-spacing="5">LEARN &amp; MAKE</text><text x="158" y="306" font-size="60" font-weight="700">生成AI活用</text><text x="158" y="390" font-size="54" font-weight="700">ロードマップ</text><text x="158" y="735" font-size="33">対話・調査・制作・開発・自動化</text></g>
+  <g fill="#536e75" font-family="'Yu Gothic',sans-serif" font-size="26"><text x="205" y="673">知る</text><text x="403" y="556">試す</text><text x="609" y="438">作る</text><text x="850" y="314">自分の課題を解く</text></g>
+</svg>

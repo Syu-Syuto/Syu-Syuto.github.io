@@ -64,7 +64,7 @@ const manualUpdates: HomeUpdate[] = [
 ];
 
 export function getHomeUpdates(articles: Article[], limit = 3): HomeUpdate[] {
-  const articleUpdates: HomeUpdate[] = articles.map((article) => ({
+  const articleUpdates: HomeUpdate[] = articles.filter(article => !article.unlisted).map((article) => ({
     kind: 'article',
     date: article.publishedAt,
     order: article.publicationOrder,

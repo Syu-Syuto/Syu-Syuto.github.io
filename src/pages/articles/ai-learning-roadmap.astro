@@ -1,0 +1,121 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleTags from '../../components/ArticleTags.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import ArticleConnections from '../../components/ArticleConnections.astro';
+import { articles } from '../../data/articles';
+import { articleUrl, roadmap, intro, learningRules, environmentNote, voiceGuide, environments, agentGuide, agentExercise, startPrompt, sources, sourcesChecked, sourceIndices, rubric } from '../../lib/ai-learning-roadmap';
+import '../../styles/journal.css';
+import '../../styles/ai-learning-roadmap.css';
+const article = articles.find(({ slug }) => slug === 'ai-learning-roadmap');
+if (!article) throw new Error('記事データが見つかりません。');
+---
+<BaseLayout title={`${article.title} | しゅうの物置`} description={article.excerpt} ogImage={article.image} ogImageAlt={article.imageAlt} noindex={true} type="article" publishedTime={article.publishedAt}>
+  <div class="journal-page journal-page--article roadmap-page">
+    <div class="journal-article__desk"><div class="journal-article__inner">
+      <a class="journal-article__back" href="/articles/">記事一覧へ</a>
+      <article class="journal-article__paper">
+        <span class="journal-article__tape" aria-hidden="true"></span>
+        <p>この記事は生成AIに食わせるものであり、このサイトの規則に反して生成AIに本文をすべてゆだねています。私の目で一通りチェックはしてあります</p>
+        <header class="journal-article__header">
+          <span class="journal-eyebrow">LEARN & MAKE / 生成AIを使ってできることを増やす</span>
+          <h1>{article.title}</h1>
+          <p class="roadmap-subtitle">検索・要約から、制作・開発・自動化まで</p>
+          <div class="journal-article__meta"><time datetime={article.publishedAt}>{article.publishedAt.replaceAll('-', '.')}</time><ArticleTags tags={article.tags} /></div>
+          <p class="roadmap-updated">最終更新：<time datetime={roadmap.updated}>{roadmap.updated.replaceAll('-', '.')}</time></p>
+        </header>
+        <div class="journal-article__body roadmap-content" id="roadmap-root">
+          <section class="roadmap-start" aria-labelledby="roadmap-start-title">
+            <span class="roadmap-label">ここから始める</span>
+            <h2 id="roadmap-start-title">公開URLを、目の前のAIに貼る</h2>
+            <p>この教材は、生成AIに読み込ませて使うためのページです。学習者が本文を読み進める必要はありません。公開後、このURLをChatGPTなどに貼ってください。AIが教材を読み、質問と小さな練習を一つずつ案内します。決まった開始プロンプトのコピーは不要です。</p>
+            <p><a href={articleUrl}>{articleUrl}</a></p>
+            <div class="roadmap-actions"><button type="button" data-copy-url disabled>公開URLをコピー</button></div>
+            <p>分からない言葉や操作は、基本的に目の前にいる生成AIに尋ねてください。使える機能は自分の画面でも確かめ、大学の利用許可は担当教員に確認します。</p>
+            <p>{voiceGuide[0]}</p>
+            <details><summary>AIがURLを読み取れないとき</summary><p>読めない場合だけ、Markdown教材を添付するか、教材全文をコピーして渡してください。読み取れたかもAIに確認します。未公開のプレビューURLや自分の端末のファイルURLは、外部のAIから読めません。</p><div class="roadmap-actions"><a href="/materials/ai-learning-roadmap.md" download>Markdown教材を保存</a><button type="button" data-copy-material disabled>教材全文をコピー</button></div></details>
+            <p>このページからAIのチャットを操作することはありません。学習はURLを渡したチャットで進めます。</p>
+          </section>
+          <p class="roadmap-feedback" id="roadmap-feedback" role="status" aria-live="polite"></p>
+          <div id="roadmap-copy-fallback" hidden><label for="roadmap-copy-text">自動コピーが使えません。下の選択済みテキストを手動でコピーしてください。</label><textarea id="roadmap-copy-text" rows="8" readonly></textarea></div>
+          <details class="roadmap-teacher-material"><summary>AI講師向けの教材本文・確認用（学習者は読む必要ありません）</summary>
+          <section aria-labelledby="roadmap-instructions"><h2 id="roadmap-instructions">AI講師への進行指示</h2><pre id="roadmap-start-prompt" tabindex="0">{startPrompt}</pre></section>
+          <section aria-labelledby="roadmap-voice"><h2 id="roadmap-voice">音声入力も使う</h2>{voiceGuide.map(p=><p>{p}</p>)}<p class="roadmap-source-note">確認先：<a href={sources[11].url}>音声入力と送信前の編集</a></p></section>
+          <section aria-labelledby="roadmap-about"><h2 id="roadmap-about">AIの使い道を、自分で見つけるために</h2>
+            {intro.map(p => <p>{p}</p>)}
+            <p class="roadmap-source-note">プランと機能の確認先：<a href={sources[0].url}>ChatGPT Plus</a>、<a href={sources[1].url}>Work・Codex</a>、<a href={sources[2].url}>画面操作の利用条件</a>。実施時点の表示を優先してください。</p>
+          </section>
+          <section class="roadmap-learning-rules" aria-labelledby="roadmap-rules-title"><h2 id="roadmap-rules-title">授業の提出課題とは分けて練習する</h2>{learningRules.map(p=><p>{p}</p>)}</section>
+          <section aria-labelledby="roadmap-how"><h2 id="roadmap-how">進め方と準備</h2>
+            <ol><li>第0章で、経験と使える機能を確認する。</li><li>小課題を一つずつ試し、実践課題を完成させる。</li><li>到達基準を成果物や検証記録で確認し、振り返る。</li><li>中間課題で組み合わせて使い、最後に自分の困りごとを解決する。</li></ol>
+            <p>小課題一つは15〜30分、実践課題は数時間から数日を目安に、自分のペースで進めてください。既にできる章は、成果物と検証方法を講師役に示して省略して構いません。</p>
+            <p>練習には、この教材のために作った<a href="/materials/ai-practice-note.txt" download>架空の練習用ノート</a>と<a href="/materials/ai-practice-expenses.csv" download>架空の支出CSV</a>を使えます。ノートはブラウザでPDFに保存したり、自分で読み上げて録音したりして練習できます。実際の講義資料や講義の文字起こしは用意しなくて構いません。</p>
+            <p>{environmentNote}</p>
+          </section>
+          <nav class="roadmap-toc" aria-labelledby="roadmap-toc-title"><h2 id="roadmap-toc-title">全11章のロードマップ</h2>
+            <ol start="0">{roadmap.chapters.map(c => <li><a href={`#chapter-${c.number}`}><span>第{c.number}章</span>{c.title}</a></li>)}</ol>
+            <a href="#roadmap-evaluation">評価基準と引き継ぎ</a>
+          </nav>
+          <section class="roadmap-progress" aria-labelledby="roadmap-progress-title">
+            <h2 id="roadmap-progress-title">学習の記録</h2>
+            <p id="roadmap-progress-text" role="status" aria-live="polite">JavaScriptを有効にすると課題のチェックと進捗保存が使えます。</p>
+            <progress id="roadmap-progress-bar" value="0" max="100" aria-label="課題の完了率"></progress>
+            <p id="roadmap-storage-note">チェックは作業の自己記録です。到達基準を満たしたかは、成果物と検証記録で別に確認してください。記録はこのブラウザに保存され、AIのチャットとは自動同期しません。</p>
+            <label for="roadmap-notes">成果物・検証・未実施の技能のメモ</label>
+            <textarea id="roadmap-notes" rows="5" maxlength="6000" disabled placeholder="例：第2章の比較表を保存。価格は販売元で確認。第7章の自動登録は機能が使えず未実施。個人情報は記入しないでください。"></textarea>
+            <div class="roadmap-actions">
+              <button type="button" data-export-progress disabled>記録を保存する</button>
+              <button type="button" data-import-progress disabled>記録を読み込む</button>
+              <button type="button" data-copy-handoff disabled>引き継ぎ文をコピー</button>
+            </div>
+            <input type="file" id="roadmap-import" accept="application/json,.json" hidden />
+            <p>保存はJSONファイルです。別の端末に移るときや、ブラウザのデータを消す前に保存してください。読み込むと現在のチェックとメモを置き換えます。引き継ぎ文にはメモが入るので、送る前に内容を確認してください。</p>
+          </section>
+          <noscript><p>本文、目次、プロンプト、Markdown教材はJavaScriptなしでも利用できます。課題の記録はノートなどに残してください。</p></noscript>
+          {roadmap.chapters.map(c => <>
+            <section id={`chapter-${c.number}`} class="roadmap-chapter" data-chapter={c.number} aria-labelledby={`chapter-title-${c.number}`}>
+              <span class="roadmap-label">CHAPTER {String(c.number).padStart(2,'0')}</span>
+              <h2 id={`chapter-title-${c.number}`}>第{c.number}章：{c.title}</h2>
+              <h3>学習目標</h3><p>{c.goal}</p>
+              <h3>習得する知識・技能</h3><ul>{c.knowledge.map(p => <li>{p}</li>)}</ul>
+              <h3>AIを用いた実演</h3><ol>{c.demo.map(p => <li>{p}</li>)}</ol>
+              <h3>小課題</h3><ul class="roadmap-checklist">{c.small.map((p,i) => <li><label><input type="checkbox" data-task-id={`c${c.number}-small-${i}`} disabled /><span>{p}</span></label></li>)}</ul>
+              <div class="roadmap-practice"><h3>実践課題：{c.practice.title}</h3><ol>{c.practice.steps.map(p => <li>{p}</li>)}</ol><p><strong>残す成果物・検証記録：</strong>{c.practice.deliverable}</p>
+                <label class="roadmap-task"><input type="checkbox" data-task-id={`c${c.number}-practice`} disabled /><span>実践課題を完了し、成果物と検証記録を残した</span></label>
+              </div>
+              <h3>到達基準</h3><ul>{c.criteria.map(p => <li>{p}</li>)}</ul>
+              <h3>振り返り</h3><ul>{c.reflection.map(p => <li>{p}</li>)}</ul>
+              <div class="roadmap-alternative"><h3>機能が使えないとき</h3><p>{c.alternative}</p></div>
+              <details class="roadmap-extension"><summary>発展課題・対応機能がある人向け</summary><p>{c.extension}</p></details>
+              {(sourceIndices[c.number]??[]).length > 0 && <p class="roadmap-source-note">確認先：{(sourceIndices[c.number]??[]).map((i,index) => <>{index > 0 && ' ／ '}<a href={sources[i].url}>{sources[i].title}</a></>)}</p>}
+              <a class="roadmap-top" href="#roadmap-toc-title">目次へ戻る</a>
+            </section>
+            {roadmap.intermediates.filter(m=>m.after===c.number).map(m => <section class="roadmap-milestone" aria-labelledby={`${m.id}-title`}><span class="roadmap-label">組み合わせて使う</span><h2 id={`${m.id}-title`}>中間課題：{m.title}</h2><p>{m.brief}</p><p><strong>記録・確認：</strong>{m.evidence}</p><label class="roadmap-task"><input type="checkbox" data-task-id={m.id} disabled /><span>実際に使えるものを完成させ、振り返りを残した</span></label></section>)}
+          </>)}
+          <section aria-labelledby="roadmap-agent-title"><h2 id="roadmap-agent-title">Chat・Work・Codexとエージェント機能</h2>
+            <div class="roadmap-table"><table><caption>環境ごとの役割と使い方</caption><thead><tr><th scope="col">環境</th><th scope="col">役割</th><th scope="col">この教材での使い方</th></tr></thead><tbody>{environments.map(r=><tr><th scope="row">{r[0]}</th><td>{r[1]}</td><td>{r[2]}</td></tr>)}</tbody></table></div>
+            <h3>エージェントとComputer Useを使う</h3>{agentGuide.map(p=><p>{p}</p>)}
+            <h3>小さく試す</h3><ol>{agentExercise.map(p=><li>{p}</li>)}</ol>
+            <p class="roadmap-source-note">確認先：<a href={sources[1].url}>Chat・Work・Codex</a> ／ <a href={sources[2].url}>クラウドブラウザ</a> ／ <a href={sources[4].url}>アプリの権限</a></p>
+          </section>
+          <section id="roadmap-evaluation" aria-labelledby="roadmap-evaluation-title"><h2 id="roadmap-evaluation-title">評価は「作れた」のその先まで</h2>
+            <p>見た目の完成度だけでなく、以下の観点で振り返ってください。0＝未確認・未実施、1＝ヒントがあればできる、2＝自分で実行・検証できる、3＝別の課題にも応用できる。合計点で合格を決めず、各項目に成果物や検証記録の根拠を付けます。</p>
+            <div class="roadmap-table"><table><caption>7つの評価項目</caption><thead><tr><th scope="col">項目</th><th scope="col">確認すること</th></tr></thead><tbody>{rubric.map(r=><tr><th scope="row">{r[0]}</th><td>{r[1]}</td></tr>)}</tbody></table></div>
+            <p>一度できたら、似ているが少し違う課題を自分で考えてみましょう。そこで何をAIに頼み、何を自分で確かめるか決められることが、この教材の目標です。</p>
+          </section>
+          <section aria-labelledby="roadmap-handoff-title"><h2 id="roadmap-handoff-title">別のチャットで続ける</h2>
+            <p>「引き継ぎ文をコピー」で、教材URL、チェックした課題、メモ、次の課題の候補をまとめられます。講師役には、利用サービス・プラン、成果物、未実施の技能、困った点も加えてもらい、新しいチャットへ渡してください。</p>
+            <p>チェックしただけでは、AIは成果物を確認できません。接続済みアカウント、権限、添付資料が新しいチャットへ自動で移るとも限りません。使える機能を確認し、必要な資料を改めて渡して再開します。</p>
+          </section>
+          <section aria-labelledby="roadmap-sources-title"><h2 id="roadmap-sources-title">参考・公式情報</h2><p>確認日：{sourcesChecked}。課題と評価基準はこの教材の設計です。機能・名称・提供条件は変わるため、学習を始める時点の公式情報と自分の画面を確かめてください。</p><ul>{sources.map(s=><li><a href={s.url}>{s.title}</a>：{s.note}</li>)}</ul></section>
+          </details>
+        </div>
+      </article>
+      <ArticleConnections current={article} allArticles={articles} />
+      <a class="journal-article__back journal-article__back--bottom" href="/articles/">記事一覧へ戻る</a>
+    </div></div><SiteFooter />
+  </div>
+</BaseLayout>
+<script>
+  import '../../scripts/ai-learning-roadmap-client';
+</script>

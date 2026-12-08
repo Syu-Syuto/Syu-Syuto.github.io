@@ -1,0 +1,9 @@
+date,category,amount_yen,payment
+2026-11-01,food,650,cash
+2026-11-02,transport,420,card
+2026-11-03,books,1800,card
+2026-11-04,food,720,cash
+2026-11-05,club,1200,cash
+2026-11-06,food,480,card
+2026-11-07,transport,560,card
+2026-11-08,books,900,cash

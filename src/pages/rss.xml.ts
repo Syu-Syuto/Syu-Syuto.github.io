@@ -4,7 +4,7 @@ import { articles, getRecentArticles } from '../data/articles';
 
 export const GET: APIRoute = (context) => {
   const publishedArticles = getRecentArticles(
-    articles.filter((article) => !article.draft),
+    articles.filter((article) => !article.draft && !article.unlisted),
     articles.length,
   );
 

@@ -69,7 +69,7 @@ const popularTags = [...tagCounts].sort(([a, aCount], [b, bCount]) => bCount - a
             <span class="search-genre-filter__label">ジャンルから探す</span>
             <div class="search-filters" role="group" aria-label="ジャンル">
               <button type="button" class="search-filters__button" data-filter="all" aria-pressed="true">すべて <span>{searchItems.length}</span></button>
-              <button type="button" class="search-filters__button" data-filter="article" aria-pressed="false">記事 <span>{articles.length}</span></button>
+              <button type="button" class="search-filters__button" data-filter="article" aria-pressed="false">記事 <span>{articles.filter(article => !article.unlisted).length}</span></button>
               <button type="button" class="search-filters__button" data-filter="work" aria-pressed="false">作ったもの <span>{worksSearchEntries.length}</span></button>
             </div>
           </div>

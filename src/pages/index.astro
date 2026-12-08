@@ -13,7 +13,7 @@ const cards = [
 ];
 
 const notices = getHomeUpdates(articles, 3);
-const publishedArticles = articles.filter((article) => !article.draft);
+const publishedArticles = articles.filter((article) => !article.draft && !article.unlisted);
 const recentArticles = getRecentArticles(publishedArticles, 5);
 const freshmanGuide = publishedArticles.find((article) => article.slug === 'gakugei-freshman-guide');
 ---

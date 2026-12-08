@@ -3,6 +3,7 @@ export type Article = {
   title: string;
   excerpt?: string;
   draft?: boolean;
+  unlisted?: boolean;
   publishedAt: string;
   // 同じ日に記事を追加した場合も前後・新着順を決められる番号。
   publicationOrder: number;
@@ -19,6 +20,17 @@ export type Article = {
 };
 
 export const articles: Article[] = [
+  {
+    slug: 'ai-learning-roadmap',
+    unlisted: true,
+    title: '大学生のための生成AI活用ロードマップ',
+    excerpt: 'ChatGPTを基本に、対話・調査から制作・開発・外部連携・自動化まで。AIを講師役に、自分で使い道を見つけるための全11章の教材です。',
+    publishedAt: '2026-12-07',
+    publicationOrder: 1,
+    tags: ['生成AI', '学習', '大学生活'],
+    image: '/images/ai-learning-roadmap.svg',
+    imageAlt: '知る、試す、作る、自分の課題を解くと進む生成AI活用ロードマップ',
+  },
   {
     slug: 'diary-8',
     title: '日記#8',
@@ -202,7 +214,7 @@ export const articles: Article[] = [
 ];
 
 export function getRecentArticles(items: Article[], limit = 6): Article[] {
-  return [...items].sort((a, b) => compareArticlesByDate(b, a)).slice(0, limit);
+  return items.filter(item => !item.unlisted).sort((a, b) => compareArticlesByDate(b, a)).slice(0, limit);
 }
 
 const compareArticlesByDate = (a: Article, b: Article) =>
@@ -213,13 +225,13 @@ export function getRelatedArticles(items: Article[], current: Article, limit = 3
   if (relevantTags.size === 0) return [];
 
   return items
-    .filter((candidate) => candidate.slug !== current.slug && candidate.tags.some((tag) => relevantTags.has(tag)))
+    .filter((candidate) => !candidate.unlisted && candidate.slug !== current.slug && candidate.tags.some((tag) => relevantTags.has(tag)))
     .sort((a, b) => compareArticlesByDate(b, a))
     .slice(0, limit);
 }
 
 export function getAdjacentArticles(items: Article[], current: Article): { previous?: Article; next?: Article } {
-  const chronological = [...items].sort(compareArticlesByDate);
+  const chronological = items.filter(item => !item.unlisted).sort(compareArticlesByDate);
   const index = chronological.findIndex(({ slug }) => slug === current.slug);
   if (index === -1) return {};
 
@@ -228,7 +240,7 @@ export function getAdjacentArticles(items: Article[], current: Article): { previ
 
 export function getFeaturedArticles(items: Article[], now = new Date()): Article[] {
   const today = now.toISOString().slice(0, 10);
-  return items.filter(({ featured }) =>
+  return items.filter(item => !item.unlisted).filter(({ featured }) =>
     featured?.enabled &&
     (!featured.start || featured.start <= today) &&
     (!featured.end || featured.end >= today)
