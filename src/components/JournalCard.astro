@@ -6,9 +6,10 @@ interface Props {
   article: Article;
   index: number;
   hidden?: boolean;
+  pinned?: boolean;
 }
 
-const { article, index, hidden = false } = Astro.props;
+const { article, index, hidden = false, pinned = false } = Astro.props;
 const cardColors = ['#f7e9ef', '#e7f2ed', '#e8effa', '#fff0db', '#efeafb', '#f8efd9'];
 
 function getArticleColor(slug: string): string {
@@ -20,7 +21,7 @@ function getArticleColor(slug: string): string {
 <article class="journal-card" hidden={hidden} style={`--journal-card-color: ${getArticleColor(article.slug)}`}>
   <span class="journal-card__tape" aria-hidden="true"></span>
   <a href={`/articles/${article.slug}/`}>
-    <div class="journal-card__meta"><span class="journal-card__number">{String(index + 1).padStart(2, '0')}</span><time datetime={article.publishedAt}>{article.publishedAt.replaceAll('-', '.')}</time>{article.draft && <span class="journal-card__draft">下書き</span>}</div>
+    <div class="journal-card__meta"><span class="journal-card__number">{pinned ? '固定' : String(index + 1).padStart(2, '0')}</span><time datetime={article.publishedAt}>{article.publishedAt.replaceAll('-', '.')}</time>{article.draft && <span class="journal-card__draft">下書き</span>}</div>
     <div class="journal-card__main">
       <div class="journal-card__photo"><img src={article.image} alt={article.imageAlt} width="1312" height="900" loading="lazy" /></div>
       <div class="journal-card__copy">

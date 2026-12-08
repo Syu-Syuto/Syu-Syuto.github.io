@@ -16,6 +16,10 @@ const notices = getHomeUpdates(articles, 3);
 const publishedArticles = articles.filter((article) => !article.draft && !article.unlisted);
 const recentArticles = getRecentArticles(publishedArticles, 5);
 const freshmanGuide = publishedArticles.find((article) => article.slug === 'gakugei-freshman-guide');
+const aiRoadmap = publishedArticles.find((article) => article.slug === 'ai-learning-roadmap');
+const month = Number(new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Tokyo', month: 'numeric' }).format(new Date()));
+const pinnedArticles = [month === 12 || month <= 5 ? freshmanGuide : undefined, aiRoadmap].filter(Boolean);
+const homeArticles = [...pinnedArticles, ...recentArticles.filter(article => !pinnedArticles.includes(article))];
 ---
 <BaseLayout description="しゅうの物置。つくったり、調べたり、まとめたり。">
   <div class="reference-home">
@@ -69,9 +73,9 @@ const freshmanGuide = publishedArticles.find((article) => article.slug === 'gaku
         <div class="journal-list__inner">
           <div class="journal-section-title"><h2 id="home-articles-title">最新の記事</h2></div>
           <div id="home-article-cards">
-            {recentArticles.map((article, index) => <JournalCard article={article} index={index} />)}
-            {freshmanGuide && !recentArticles.includes(freshmanGuide) &&
-              <JournalCard article={freshmanGuide} index={recentArticles.length} hidden />}
+            {homeArticles.map((article, index) => <JournalCard article={article!} index={index} pinned={pinnedArticles.includes(article)} hidden={index >= 5} />)}
+            {freshmanGuide && !homeArticles.includes(freshmanGuide) &&
+              <JournalCard article={freshmanGuide} index={homeArticles.length} hidden />}
           </div>
           <div class="home-articles__actions">
             <a class="blue-button" href="/articles/">もっと読む <span aria-hidden="true">→</span></a>
@@ -102,18 +106,22 @@ const freshmanGuide = publishedArticles.find((article) => article.slug === 'gaku
     const cards = [...list.children];
     const guide = cards.find((card) => card.querySelector('a').pathname
       .split('/').includes('gakugei-freshman-guide'));
-    if (!guide) return;
+    const roadmap = cards.find((card) => card.querySelector('a').pathname
+      .split('/').includes('ai-learning-roadmap'));
+    if (!roadmap) return;
+    const chronological = [...cards].sort((a, b) => b.querySelector('time').dateTime.localeCompare(a.querySelector('time').dateTime));
 
     const japanMonth = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Tokyo', month: 'numeric' });
     const updatePinnedArticle = () => {
       const month = Number(japanMonth.format(new Date()));
       const pinned = month === 12 || month <= 5;
-      const order = pinned ? [guide, ...cards.filter((card) => card !== guide)] : cards;
+      const fixed = [pinned ? guide : null, roadmap].filter(Boolean);
+      const order = [...fixed, ...chronological.filter((card) => !fixed.includes(card))];
       list.append(...order);
       order.forEach((card, index) => {
         card.hidden = index >= 5;
         card.querySelector('.journal-card__number').textContent =
-          pinned && card === guide ? '固定' : String(index + 1).padStart(2, '0');
+          fixed.includes(card) ? '固定' : String(index + 1).padStart(2, '0');
       });
     };
 

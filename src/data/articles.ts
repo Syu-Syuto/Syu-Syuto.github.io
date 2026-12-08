@@ -22,7 +22,6 @@ export type Article = {
 export const articles: Article[] = [
   {
     slug: 'ai-learning-roadmap',
-    unlisted: true,
     title: '大学生のための生成AI活用ロードマップ',
     excerpt: 'ChatGPTを基本に、対話・調査から制作・開発・外部連携・自動化まで。AIを講師役に、自分で使い道を見つけるための全11章の教材です。',
     publishedAt: '2026-12-07',

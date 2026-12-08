@@ -10,7 +10,7 @@ import '../../styles/ai-learning-roadmap.css';
 const article = articles.find(({ slug }) => slug === 'ai-learning-roadmap');
 if (!article) throw new Error('記事データが見つかりません。');
 ---
-<BaseLayout title={`${article.title} | しゅうの物置`} description={article.excerpt} ogImage={article.image} ogImageAlt={article.imageAlt} noindex={true} type="article" publishedTime={article.publishedAt}>
+<BaseLayout title={`${article.title} | しゅうの物置`} description={article.excerpt} ogImage={article.image} ogImageAlt={article.imageAlt} type="article" publishedTime={article.publishedAt}>
   <div class="journal-page journal-page--article roadmap-page">
     <div class="journal-article__desk"><div class="journal-article__inner">
       <a class="journal-article__back" href="/articles/">記事一覧へ</a>
