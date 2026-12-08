@@ -28,7 +28,7 @@ if (!article) throw new Error('記事データが見つかりません。');
           <section class="roadmap-start" aria-labelledby="roadmap-start-title">
             <span class="roadmap-label">ここから始める</span>
             <h2 id="roadmap-start-title">公開URLを、目の前のAIに貼る</h2>
-            <p>この教材は、生成AIに読み込ませて使うためのページです。学習者が本文を読み進める必要はありません。公開後、このURLをChatGPTなどに貼ってください。AIが教材を読み、質問と小さな練習を一つずつ案内します。決まった開始プロンプトのコピーは不要です。</p>
+            <p>この教材は、生成AIに読ませて使います。自分で本文を読み進める必要はありません。公開後、このURLをChatGPTなどに貼ってください。AIが教材を読み、質問と小さな練習を一つずつ案内します。決まった開始プロンプトのコピーは不要です。</p>
             <p><a href={articleUrl}>{articleUrl}</a></p>
             <div class="roadmap-actions"><button type="button" data-copy-url disabled>公開URLをコピー</button></div>
             <p>分からない言葉や操作は、基本的に目の前にいる生成AIに尋ねてください。使える機能は自分の画面でも確かめ、大学の利用許可は担当教員に確認します。</p>
@@ -99,9 +99,9 @@ if (!article) throw new Error('記事データが見つかりません。');
             <p class="roadmap-source-note">確認先：<a href={sources[1].url}>Chat・Work・Codex</a> ／ <a href={sources[2].url}>クラウドブラウザ</a> ／ <a href={sources[4].url}>アプリの権限</a></p>
           </section>
           <section id="roadmap-evaluation" aria-labelledby="roadmap-evaluation-title"><h2 id="roadmap-evaluation-title">評価は「作れた」のその先まで</h2>
-            <p>見た目の完成度だけでなく、以下の観点で振り返ってください。0＝未確認・未実施、1＝ヒントがあればできる、2＝自分で実行・検証できる、3＝別の課題にも応用できる。合計点で合格を決めず、各項目に成果物や検証記録の根拠を付けます。</p>
+            <p>完成したものを見ながら、以下の項目を振り返ってください。0＝未確認・未実施、1＝ヒントがあればできる、2＝自分で実行・検証できる、3＝別の課題にも応用できる。合計点で合格を決めず、各項目に成果物や検証記録の根拠を付けます。</p>
             <div class="roadmap-table"><table><caption>7つの評価項目</caption><thead><tr><th scope="col">項目</th><th scope="col">確認すること</th></tr></thead><tbody>{rubric.map(r=><tr><th scope="row">{r[0]}</th><td>{r[1]}</td></tr>)}</tbody></table></div>
-            <p>一度できたら、似ているが少し違う課題を自分で考えてみましょう。そこで何をAIに頼み、何を自分で確かめるか決められることが、この教材の目標です。</p>
+            <p>一度できたら、少し条件の違う課題を自分で考えてみましょう。何をAIに頼み、何を自分で確かめるかも決めてみてください。</p>
           </section>
           <section aria-labelledby="roadmap-handoff-title"><h2 id="roadmap-handoff-title">別のチャットで続ける</h2>
             <p>「引き継ぎ文をコピー」で、教材URL、チェックした課題、メモ、次の課題の候補をまとめられます。講師役には、利用サービス・プラン、成果物、未実施の技能、困った点も加えてもらい、新しいチャットへ渡してください。</p>
