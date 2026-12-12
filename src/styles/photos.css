@@ -61,6 +61,15 @@
 .gallery-lightbox__close:hover{background:#d4e4eb}
 .gallery-lightbox__close:focus-visible{outline:3px solid #315c84;outline-offset:4px}
 .gallery-lightbox figure{margin:0}
+.gallery-lightbox__stage{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px}
+#gallery-lightbox-image{grid-area:1/2;min-width:0;touch-action:pan-y pinch-zoom}
+.gallery-lightbox__arrow{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid #b4c7d0;border-radius:50%;background:#fffef5;color:#243a50;cursor:pointer}
+.gallery-lightbox__arrow svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.gallery-lightbox__arrow--previous{grid-area:1/1}
+.gallery-lightbox__arrow--next{grid-area:1/3}
+@media(max-width:660px){.gallery-lightbox__stage{grid-template-columns:1fr 1fr;gap:8px}.gallery-lightbox__stage #gallery-lightbox-image{grid-area:1/1/2/3}.gallery-lightbox__stage .gallery-lightbox__arrow--previous{grid-area:2/1;justify-self:end}.gallery-lightbox__stage .gallery-lightbox__arrow--next{grid-area:2/2;justify-self:start}}
+.gallery-lightbox__arrow:hover{background:#e9f1f3}
+.gallery-lightbox__arrow:focus-visible{outline:3px solid #315c84;outline-offset:2px}
 .gallery-lightbox img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100dvh - 200px);margin:auto;object-fit:contain}
 .gallery-lightbox figcaption{text-align:center;padding:12px 8px 0}
 #gallery-lightbox-status{text-align:center;color:#526577;padding-top:6px;line-height:1.5;min-height:calc(1.5em + 6px);box-sizing:border-box}

@@ -105,7 +105,17 @@ const formatCaptureDate = (date: string) => date.replaceAll('-', '.');
     <dialog class="gallery-lightbox" id="gallery-lightbox" aria-labelledby="gallery-lightbox-title">
       <button class="gallery-lightbox__close" type="button" data-lightbox-close aria-label="拡大表示を閉じる">閉じる <span aria-hidden="true">×</span></button>
       <figure>
-        <div id="gallery-lightbox-image"></div>
+        <div class="gallery-lightbox__stage">
+          <div id="gallery-lightbox-image"></div>
+          {galleryPhotos.length > 1 && <>
+            <button class="gallery-lightbox__arrow gallery-lightbox__arrow--previous" type="button" data-photo-step="-1" aria-label="前の写真">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg>
+            </button>
+            <button class="gallery-lightbox__arrow gallery-lightbox__arrow--next" type="button" data-photo-step="1" aria-label="次の写真">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
+            </button>
+          </>}
+        </div>
         <p id="gallery-lightbox-status" role="status"></p>
         <button class="gallery-lightbox__retry" id="gallery-lightbox-retry" type="button" hidden>再試行</button>
         <figcaption>
@@ -136,7 +146,9 @@ const formatCaptureDate = (date: string) => date.replaceAll('-', '.');
     const lightboxComment = document.querySelector<HTMLElement>('#gallery-lightbox-comment');
     const lightboxStatus = document.querySelector<HTMLElement>('#gallery-lightbox-status');
     const retry = document.querySelector<HTMLButtonElement>('#gallery-lightbox-retry');
-    let activePhotoButton: HTMLButtonElement | null = null;
+    const photoButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-enlarge-photo]')];
+    let activePhotoIndex = -1;
+    let opener: HTMLButtonElement | null = null;
     let previousOverflow = '';
     let requestId = 0;
 
@@ -162,30 +174,66 @@ const formatCaptureDate = (date: string) => date.replaceAll('-', '.');
       }
     }
 
-    document.querySelectorAll<HTMLButtonElement>('[data-enlarge-photo]').forEach((button) => {
-      button.addEventListener('click', () => {
-        const thumbnail = button.querySelector('img');
-        if (!lightbox || !lightboxImage || !lightboxTitle || !lightboxDate || !lightboxComment || !thumbnail) return;
-        activePhotoButton = button;
-        const preview = new Image();
-        preview.alt = thumbnail.alt;
-        preview.src = thumbnail.currentSrc || thumbnail.src;
-        lightboxImage.replaceChildren(preview);
-        lightboxTitle.textContent = button.dataset.photoTitle ?? '';
-        lightboxDate.dateTime = button.dataset.photoDate ?? '';
-        lightboxDate.textContent = (button.dataset.photoDate ?? '').replaceAll('-', '.');
-        lightboxComment.textContent = button.dataset.photoComment ?? '';
-        lightboxComment.hidden = !lightboxComment.textContent;
-        lightbox.dataset.orientation = button.dataset.photoOrientation ?? 'portrait';
+    function showPhoto(index: number) {
+      const button = photoButtons[index];
+      const thumbnail = button.querySelector('img');
+      if (!lightbox || !lightboxImage || !lightboxTitle || !lightboxDate || !lightboxComment || !thumbnail) return;
+      activePhotoIndex = index;
+      const preview = new Image();
+      preview.alt = thumbnail.alt;
+      preview.src = thumbnail.currentSrc || thumbnail.src;
+      lightboxImage.replaceChildren(preview);
+      lightboxTitle.textContent = button.dataset.photoTitle ?? '';
+      lightboxDate.dateTime = button.dataset.photoDate ?? '';
+      lightboxDate.textContent = (button.dataset.photoDate ?? '').replaceAll('-', '.');
+      lightboxComment.textContent = button.dataset.photoComment ?? '';
+      lightboxComment.hidden = !lightboxComment.textContent;
+      lightbox.dataset.orientation = button.dataset.photoOrientation ?? 'portrait';
+      if (!lightbox.open) {
+        opener = button;
         previousOverflow = document.body.style.overflow;
         document.body.style.overflow = 'hidden';
         lightbox.showModal();
-        void loadFullPhoto(button);
-      });
+      }
+      void loadFullPhoto(button);
+    }
+
+    function stepPhoto(step: number) {
+      if (!lightbox?.open || activePhotoIndex < 0 || photoButtons.length < 2) return;
+      showPhoto((activePhotoIndex + step + photoButtons.length) % photoButtons.length);
+    }
+
+    photoButtons.forEach((button, index) => {
+      button.addEventListener('click', () => showPhoto(index));
+    });
+    lightbox?.querySelectorAll<HTMLButtonElement>('[data-photo-step]').forEach((arrow) => {
+      arrow.addEventListener('click', () => stepPhoto(Number(arrow.dataset.photoStep)));
+    });
+    lightbox?.addEventListener('keydown', (event) => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      stepPhoto(event.key === 'ArrowRight' ? 1 : -1);
+    });
+
+    let swipeStart: Touch | undefined;
+    lightboxImage?.addEventListener('touchstart', (event) => {
+      swipeStart = event.touches.length === 1 ? event.touches[0] : undefined;
+    }, { passive: true });
+    lightboxImage?.addEventListener('touchcancel', () => { swipeStart = undefined; });
+    lightboxImage?.addEventListener('touchend', (event) => {
+      const start = swipeStart;
+      swipeStart = undefined;
+      if (!start || event.touches.length) return;
+      const end = Array.from(event.changedTouches).find((touch) => touch.identifier === start.identifier);
+      if (!end) return;
+      const dx = end.clientX - start.clientX;
+      const dy = end.clientY - start.clientY;
+      if (Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy) * 1.5) stepPhoto(dx < 0 ? 1 : -1);
     });
 
     retry?.addEventListener('click', () => {
-      if (activePhotoButton) void loadFullPhoto(activePhotoButton);
+      if (activePhotoIndex >= 0) void loadFullPhoto(photoButtons[activePhotoIndex]);
     });
     lightbox?.querySelector<HTMLButtonElement>('[data-lightbox-close]')?.addEventListener('click', () => lightbox.close());
     lightbox?.addEventListener('click', (event) => {
@@ -200,8 +248,10 @@ const formatCaptureDate = (date: string) => date.replaceAll('-', '.');
       if (lightboxStatus) lightboxStatus.textContent = '';
       if (retry) retry.hidden = true;
       document.body.style.overflow = previousOverflow;
-      activePhotoButton?.focus();
-      activePhotoButton = null;
+      swipeStart = undefined;
+      opener?.focus();
+      opener = null;
+      activePhotoIndex = -1;
     });
   </script>
 </BaseLayout>
