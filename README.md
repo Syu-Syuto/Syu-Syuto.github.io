@@ -4,14 +4,14 @@
 
 ## 起動
 
-Node.js 20.3 以上を用意し、このディレクトリで実行します。
+公開環境と同じ Node.js 24 と pnpm 11 を用意し、このディレクトリで実行します。
 
 ```sh
-npm install
-npm run dev
+pnpm install --frozen-lockfile
+pnpm dev
 ```
 
-表示先は `http://127.0.0.1:4321/` です。pnpm を使う場合は `pnpm install`、`pnpm dev` でも起動できます。
+表示先は `http://127.0.0.1:4321/` です。
 
 ## ファイル
 
@@ -80,6 +80,18 @@ npm run dev
 公開URLは `https://syu-syuto.github.io/` を想定し、canonical、OGP、`robots.txt`、`sitemap.xml` を生成します。検索ページは操作によって内容が変わるため検索登録の対象外です。Google Search Console の所有権確認コードは、公開時に `PUBLIC_GOOGLE_SITE_VERIFICATION` として設定できます。元写真・生成元画像は `source-images/` に保存し、Gitと公開データから除外します。
 
 存在しないURLでは専用の `404.html` を表示します。方眼紙の上で猫の魔法使いを走らせ、鉛筆・消しゴム・テープをジャンプで避ける軽量なゲームです。スペースキー、上矢印キー、画面タップに対応し、ゲームをせずトップへ戻るリンクも常に表示します。
+
+## 別のパソコンで作業を続ける
+
+初回は `git clone https://github.com/Syu-Syuto/Syu-Syuto.github.io.git` で取得し、リポジトリのフォルダで上記の起動手順を実行します。取得済みの場合は `git status -sb` で main に未コミットの変更がないことを確認してから `git pull --ff-only origin main` で更新します。依存関係が変わった場合は `pnpm install --frozen-lockfile` を再実行します。Codex ではこのフォルダを開くと、共通の作業手順を `AGENTS.md` から参照できます。
+
+## 記事を追加・修正する
+
+1. 本文だけの修正は `src/pages/articles/<slug>.astro` を編集します。新規記事は同名の slug を `src/data/articles.ts` に登録し、本文の検索条件もその slug に合わせます。
+2. タイトル、要約、公開日、同日内の順序、タグ、サムネイルと代替テキストは記事データで管理します。通常の新着記事はトップの更新欄と RSS に自動反映されるため、`updates.ts` に転記しません。
+3. 編集中は `node scripts/check-article-tags.mjs` で登録と画像、タグを確認できます。公開前は `pnpm run build` でこの検査と生成後のリンク検査をまとめて実行します。画像の切れ方は端末幅を変えて確認します。
+
+下書きは公開対象に含めません。`draft` や `unlisted` だけでは静的ページへの直接アクセスを防げません。
 
 ## 公開と更新
 
