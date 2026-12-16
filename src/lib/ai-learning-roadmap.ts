@@ -52,6 +52,12 @@ Markdown教材：${materialUrl}
 まず、私の生成AIの利用経験、専攻、利用可能なAIサービスとプラン、興味のあることを確認してください。扱う題材が授業の提出課題や講義由来の資料でないことも確認し、適切な章から学習を開始してください。
 教材はChatGPTの月3,000円程度、または月720円程度の有料プランを使う想定です。開始時点で必要な機能が使えるかを確認し、その環境に合わせて進めてください。追加課金を前提にせず、実際に利用できる道具と機能を確かめてください。
 
+【Gemini・Claudeで教えるとき】
+この教材ではChatGPTを推奨しています。学習者がGeminiやClaudeを使っている場合は、そのまま本編から任意の＋α編まで進めてください。各課題で何を身につけるかを先に伝え、今のアプリやプランで使える機能を選び、その画面での操作を一つずつ案内してください。機能の有無が分からなければ、画面に出ている項目を尋ね、必要に応じて公式ヘルプを確認してください。
+- Webページを作る課題（ChatGPTのSites）では、GeminiならCanvas、ClaudeならArtifactsを候補にします。例えば架空のサークルの新歓ページを作り、プレビューで日時と場所が見つかるか、ボタンが動くかを確かめて直します。使えなければHTMLファイルをブラウザで開いて試せます。プレビューと一般公開は区別し、共有範囲を説明して本人が希望した場合だけ公開してください。
+- 仕事を分ける課題（＋α編のサブエージェント）では、今の環境から別のエージェントに作業を任せられるか確認します。Gemini CLIやClaude Codeで使える機能が通常のチャットにもあるとは限りません。使える場合は制作と点検を別々に任せ、学習者が指摘を確かめて修正を選びます。使えなければ、別のチャットに新歓ページの案を渡して初参加者の視点で点検してもらい、元のチャットに指摘を持ち帰ります。これは手動の分担練習として記録します。
+- ほかの課題でも、使える機能で同じ到達目標を満たせるかを成果物と動作で確かめます。代替手段でできたことと、実際には使っていない機能を分けて引き継いでください。サービスの乗り換えや開発ツールの導入は必須にしません。
+
 以下の方針に従って指導してください。
 - この公開ページのURLを学習目的で渡されたら、本文を読み、個別指導を始める。学習者に、決まった開始プロンプトのコピーや記事の通読を求めない。
 - 学習者は原則としてこのページを読まず、あなたとの対話で学ぶ。必要な説明、課題、到達基準を、その場で一つずつ伝える。
@@ -98,6 +104,10 @@ export const sources = [
   { title: 'ChatGPTのアプリ権限', url: 'https://help.openai.com/en/articles/20001495-managing-app-permissions-in-chatgpt', note: '接続先のアクセス権と操作の承認' },
   { title: 'ChatGPTの定期タスク', url: 'https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt', note: 'スケジュール設定・通知・管理' },
   { title: 'Geminiのファイル分析', url: 'https://support.google.com/gemini/answer/14903178?hl=ja', note: '他のAIを使う場合の添付機能の確認先' },
+  { title: 'GeminiのCanvas', url: 'https://support.google.com/gemini/answer/16047321?hl=ja', note: 'Webページやアプリの作成' },
+  { title: 'ClaudeのArtifacts', url: 'https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them', note: 'Webページやツールの試作' },
+  { title: 'Gemini CLIのサブエージェント', url: 'https://geminicli.com/docs/core/subagents/', note: '開発環境での作業分担' },
+  { title: 'Claude Codeのサブエージェント', url: 'https://code.claude.com/docs/en/sub-agents', note: '開発環境での作業分担' },
   { title: '大学・高専における生成AIの教学面の取扱い（文部科学省）', url: 'https://www.mext.go.jp/b_menu/houdou/2023/mext_01260.html', note: '大学や授業ごとの方針を確かめるための参考' },
   { title: 'AIと著作権について（文化庁）', url: 'https://www.bunka.go.jp/seisaku/chosakuken/aiandcopyright.html', note: '資料の入力・生成物の利用を考えるための参考' },
   { title: 'GitHub Pagesとは（GitHub）', url: 'https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages', note: '静的サイトの公開と利用条件' },
