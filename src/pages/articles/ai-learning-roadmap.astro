@@ -7,6 +7,7 @@ import { articles } from '../../data/articles';
 import { articleUrl, roadmap, intro, learningRules, environmentNote, voiceGuide, environments, agentGuide, agentExercise, startPrompt, sources, sourcesChecked, sourceIndices, rubric } from '../../lib/ai-learning-roadmap';
 import '../../styles/journal.css';
 import '../../styles/ai-learning-roadmap.css';
+import { completionGuide, extraLessons } from '../../data/ai-learning-extras';
 const article = articles.find(({ slug }) => slug === 'ai-learning-roadmap');
 if (!article) throw new Error('記事データが見つかりません。');
 ---
@@ -71,7 +72,8 @@ if (!article) throw new Error('記事データが見つかりません。');
             <a href="#roadmap-evaluation">評価基準と引き継ぎ</a>
           </nav>
           <section class="roadmap-progress" aria-labelledby="roadmap-progress-title">
-            <h2 id="roadmap-progress-title">学習の記録</h2>
+            <h2 id="roadmap-progress-title">本編の学習記録</h2>
+            <p>チェックと進捗率は本編の64課題だけが対象です。＋α編は任意で、本編修了後に希望する項目を選びます。＋α編の記録は下のメモに残せます。</p>
             <p id="roadmap-progress-text" role="status" aria-live="polite">JavaScriptを有効にすると課題のチェックと進捗保存が使えます。</p>
             <progress id="roadmap-progress-bar" value="0" max="100" aria-label="課題の完了率"></progress>
             <p id="roadmap-storage-note">チェックは作業の自己記録です。到達基準を満たしたかは、成果物と検証記録で別に確認してください。記録はこのブラウザに保存され、AIのチャットとは自動同期しません。</p>
@@ -120,6 +122,24 @@ if (!article) throw new Error('記事データが見つかりません。');
           <section aria-labelledby="roadmap-handoff-title"><h2 id="roadmap-handoff-title">別のチャットで続ける</h2>
             <p>「引き継ぎ文をコピー」で、教材URL、チェックした課題、メモ、次の課題の候補をまとめられます。講師役には、利用サービス・プラン、成果物、未実施の技能、困った点も加えてもらい、新しいチャットへ渡してください。</p>
             <p>チェックしただけでは、AIは成果物を確認できません。接続済みアカウント、権限、添付資料が新しいチャットへ自動で移るとも限りません。使える機能を確認し、必要な資料を改めて渡して再開します。</p>
+          </section>
+          <section id="roadmap-completion" aria-labelledby="roadmap-completion-title">
+            <h2 id="roadmap-completion-title">本編はここで修了です</h2>
+            {completionGuide.map(p=><p>{p}</p>)}
+          </section>
+          <section id="roadmap-extras" aria-labelledby="roadmap-extras-title">
+            <span class="roadmap-label">OPTIONAL / ＋α</span>
+            <h2 id="roadmap-extras-title">ここからは任意の＋α編</h2>
+            <p>本編で作ったものを、再開し、繰り返し使い、分担して直すための内容です。必要を感じたものだけ選んでください。</p>
+            <ul>{extraLessons.map(e=><li><a href={`#${e.id}`}>{e.title}</a></li>)}</ul>
+            {extraLessons.map(e=><section id={e.id} aria-labelledby={`${e.id}-title`}>
+              <h3 id={`${e.id}-title`}>{e.title}</h3>
+              <p><strong>使う場面：</strong>{e.when}</p><p>{e.explanation}</p>
+              <h4>試すこと</h4><ol>{e.steps.map(p=><li>{p}</li>)}</ol>
+              <p><strong>できたか確かめる：</strong>{e.check}</p>
+              <p><strong>注意点・代わりの方法：</strong>{e.caution}</p>
+              {e.sources.length>0 && <p class="roadmap-source-note">確認先：{e.sources.map((s,i)=><>{i>0 && ' ／ '}<a href={s.url}>{s.title}</a></>)}</p>}
+            </section>)}
           </section>
           <section aria-labelledby="roadmap-sources-title"><h2 id="roadmap-sources-title">参考・公式情報</h2><p>確認日：{sourcesChecked}。課題と評価基準はこの教材の設計です。機能・名称・提供条件は変わるため、学習を始める時点の公式情報と自分の画面を確かめてください。</p><ul>{sources.map(s=><li><a href={s.url}>{s.title}</a>：{s.note}</li>)}</ul></section>
           </details>

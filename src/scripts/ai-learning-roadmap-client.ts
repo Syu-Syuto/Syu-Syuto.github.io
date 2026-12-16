@@ -94,7 +94,7 @@ if (root) {
   root.querySelector('[data-copy-handoff]')!.addEventListener('click',()=>{
     const completed = tasks.filter(t=>t.checked).map(t=>`- ${t.closest('label')!.textContent!.trim()}`);
     const next = tasks.find(t=>!t.checked);
-    const nextLabel = next?.closest('label')?.textContent?.trim() ?? '全課題をチェック済み。到達基準と総合制作の検証を確認する。';
+    const nextLabel = next?.closest('label')?.textContent?.trim() ?? '本編の全課題をチェック済み。成果物と到達基準、未実施の技能を確認し、本編修了を伝える。その後、＋α編は任意と明示し、続けたいか尋ねる。チェックだけで修了とは断定しない。';
     const text = `${startPrompt}\n\n【学習の引き継ぎ】\n教材版：${roadmap.updated}\n教材：${articleUrl}\n本文：${materialUrl}\n以下は学習者の自己記録で、AIによる実行確認済みという意味ではありません。\n\nチェック済み課題（${completed.length}/${tasks.length}）：\n${completed.join('\n')||'なし'}\n\n成果物・検証・未実施の技能のメモ：\n${notes.value||'未記入。成果物と実際に試した内容を質問してください。'}\n\n次の課題の候補（未チェック順）：\n${nextLabel}\n\nまず利用サービス・プラン・使える道具と既習内容を確認し、成果物を見て適切な再開位置を決めてください。前のチャットの接続・資料・権限は利用できると仮定しないでください。`;
     void copy(text,'引き継ぎ文をコピーしました。メモに個人情報がないか確認してから、別のチャットへ渡してください。');
   });
