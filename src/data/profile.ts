@@ -15,6 +15,11 @@ export const profile = {
       description: '東京学芸大学の新入生向けに、パソコンの準備から課題提出までをまとめたサイト。',
     },
     {
+      title: '大学生のための生成AI活用ロードマップ',
+      href: '/articles/ai-learning-roadmap/',
+      description: '記事のURLを生成AIに渡すと、対話しながら調査や資料作成、ツール制作を練習できる教材。',
+    },
+    {
       title: '視聴者',
       href: '/articles/making-of-tv-head/',
       description: '「見る側」と「見られる側」をテーマに、ブラウン管テレビを使って制作したTVヘッド。',
