@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { surveyUrl } from '../../lib/ai-learning-roadmap';
+import { surveyUrl, extraSurveyUrl, privacy, changes, historyUrl, termsUrl, repo, beyond, assessment, reread } from '../../lib/ai-learning-roadmap';
 import ArticleTags from '../../components/ArticleTags.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import ArticleConnections from '../../components/ArticleConnections.astro';
@@ -64,7 +64,7 @@ if (!article) throw new Error('記事データが見つかりません。');
           <section class="roadmap-learning-rules" aria-labelledby="roadmap-rules-title"><h2 id="roadmap-rules-title">授業の提出課題とは分けて練習する</h2>{learningRules.map(p=><p>{p}</p>)}</section>
           <section aria-labelledby="roadmap-how"><h2 id="roadmap-how">進め方と準備</h2>
             <ol><li>第0章で、経験と使える機能を確認する。</li><li>小課題を一つずつ試し、実践課題を完成させる。</li><li>到達基準を成果物や検証記録で確認し、振り返る。</li><li>中間課題で組み合わせて使い、最後に自分の困りごとを解決する。</li></ol>
-            <p>小課題一つは15〜30分、実践課題は数時間から数日を目安に、自分のペースで進めてください。既にできる章は、成果物と検証方法を講師役に示して省略して構いません。</p>
+            <p>小課題一つは15〜30分、実践課題は数時間から数日を目安に、自分のペースで進めてください。既にできる章は、成果物と検証方法を講師役に示して練習を短縮して構いません。各章の最後に、音声入力や文章で初心者役のAIに説明しましょう。</p>
             <p>練習には、この教材のために作った<a href="/materials/ai-practice-note.txt" download>架空の練習用ノート</a>と<a href="/materials/ai-practice-expenses.csv" download>架空の支出CSV</a>を使えます。ノートはブラウザでPDFに保存したり、自分で読み上げて録音したりして練習できます。実際の講義資料や講義の文字起こしは用意しなくて構いません。</p>
             <p>{environmentNote}</p>
           </section>
@@ -105,6 +105,12 @@ if (!article) throw new Error('記事データが見つかりません。');
               <div class="roadmap-alternative"><h3>機能が使えないとき</h3><p>{c.alternative}</p></div>
               <details class="roadmap-extension"><summary>発展課題・対応機能がある人向け</summary><p>{c.extension}</p></details>
               {(sourceIndices[c.number]??[]).length > 0 && <p class="roadmap-source-note">確認先：{(sourceIndices[c.number]??[]).map((i,index) => <>{index > 0 && ' ／ '}<a href={sources[i].url}>{sources[i].title}</a></>)}</p>}
+              <div class="roadmap-practice">
+                <h3>初心者役のAIに教えてください</h3>
+                <p>{c.teachBack}</p>
+                <p>音声入力でも構いません。自分で試した例を使って話してください。</p>
+                <p class="roadmap-source-note">{reread}</p>
+              </div>
               <a class="roadmap-top" href="#roadmap-toc-title">目次へ戻る</a>
             </section>
             {roadmap.intermediates.filter(m=>m.after===c.number).map(m => <section class="roadmap-milestone" aria-labelledby={`${m.id}-title`}><span class="roadmap-label">組み合わせて使う</span><h2 id={`${m.id}-title`}>中間課題：{m.title}</h2><p>{m.brief}</p><p><strong>記録・確認：</strong>{m.evidence}</p><label class="roadmap-task"><input type="checkbox" data-task-id={m.id} disabled /><span>実際に使えるものを完成させ、振り返りを残した</span></label></section>)}
@@ -116,9 +122,9 @@ if (!article) throw new Error('記事データが見つかりません。');
             <p class="roadmap-source-note">確認先：<a href={sources[1].url}>Chat・Work・Codex</a> ／ <a href={sources[2].url}>クラウドブラウザ</a> ／ <a href={sources[4].url}>アプリの権限</a></p>
           </section>
           <section id="roadmap-evaluation" aria-labelledby="roadmap-evaluation-title"><h2 id="roadmap-evaluation-title">評価は「作れた」のその先まで</h2>
-            <p>完成したものを見ながら、以下の項目を振り返ってください。0＝未確認・未実施、1＝ヒントがあればできる、2＝自分で実行・検証できる、3＝別の課題にも応用できる。合計点で合格を決めず、各項目に成果物や検証記録の根拠を付けます。</p>
-            <div class="roadmap-table"><table><caption>7つの評価項目</caption><thead><tr><th scope="col">項目</th><th scope="col">確認すること</th></tr></thead><tbody>{rubric.map(r=><tr><th scope="row">{r[0]}</th><td>{r[1]}</td></tr>)}</tbody></table></div>
-            <p>一度できたら、少し条件の違う課題を自分で考えてみましょう。何をAIに頼み、何を自分で確かめるかも決めてみてください。</p>
+            <p>{assessment}</p>
+            <div class="roadmap-table"><table><caption>卒業制作で確認する6つの観点</caption><thead><tr><th scope="col">項目</th><th scope="col">確認すること</th></tr></thead><tbody>{rubric.map(r=><tr><th scope="row">{r[0]}</th><td>{r[1]}</td></tr>)}</tbody></table></div>
+
           </section>
           <section aria-labelledby="roadmap-handoff-title"><h2 id="roadmap-handoff-title">別のチャットで続ける</h2>
             <p>「引き継ぎ文をコピー」で、教材URL、チェックした課題、メモ、次の課題の候補をまとめられます。講師役には、利用サービス・プラン、成果物、未実施の技能、困った点も加えてもらい、新しいチャットへ渡してください。</p>
@@ -127,9 +133,9 @@ if (!article) throw new Error('記事データが見つかりません。');
           <section id="roadmap-completion" aria-labelledby="roadmap-completion-title">
             <h2 id="roadmap-completion-title">本編はここで修了です</h2>
             {completionGuide.map(p=><p>{p}</p>)}
-            <h3>任意アンケート｜学習の振り返り</h3>
+            <h3>任意アンケート｜本編の振り返り</h3>
             <p>参加する場合は、学習に使ったチャットで「振り返りをしたい」と伝えてください。AIが感想を聞き取り、対応環境では入力も担当します。回答しなくても修了に影響はありません。</p>
-            <p><a href={surveyUrl}>Googleフォームで設問を確認する</a>。送信すると、回答とGoogleアカウントの確認済みメールアドレスが作成者に届きます。回答の照合と教材改善に使用します。</p>
+            <p><a href={surveyUrl}>本編修了用のGoogleフォーム</a>。送信すると、回答とGoogleアカウントの確認済みメールアドレスが作成者に届きます。回答の照合と教材改善に使用します。</p>
           </section>
           <section id="roadmap-extras" aria-labelledby="roadmap-extras-title">
             <span class="roadmap-label">OPTIONAL / ＋α</span>
@@ -147,6 +153,29 @@ if (!article) throw new Error('記事データが見つかりません。');
           </section>
           <section aria-labelledby="roadmap-sources-title"><h2 id="roadmap-sources-title">参考・公式情報</h2><p>確認日：{sourcesChecked}。課題と評価基準はこの教材の設計です。機能・名称・提供条件は変わるため、学習を始める時点の公式情報と自分の画面を確かめてください。</p><ul>{sources.map(s=><li><a href={s.url}>{s.title}</a>：{s.note}</li>)}</ul></section>
           </details>
+          <section id="roadmap-surveys" aria-labelledby="survey-title">
+            <h2 id="survey-title">学習を終えた方へ</h2>
+            <p>振り返りは任意です。学習したチャットで「振り返りをしたい」と伝えると、AIが感想を聞き取り、対応環境ではフォームに入力します。入力前と送信前に内容を確認できます。</p>
+            <ul>
+              <li><a href={surveyUrl}>本編を修了した方のアンケート</a></li>
+              <li><a href={extraSurveyUrl}>＋α編をすべて終えた方のアンケート</a>（追加で学んだことだけ）</li>
+            </ul>
+            {privacy.map(p=><p>{p}</p>)}
+            <p>最後のGitHub欄は任意です。アカウントが分かるため、私が見てもよい公開リポジトリだけをお知らせください。URLの提出だけで作品を掲載することはありません。</p>
+            <p>削除・問い合わせは <a href="mailto:hiiragisyuto8974@gmail.com">メール</a> または <a href="https://x.com/TKG_takazi">XのDM</a> へ。</p>
+          </section>
+          <section id="roadmap-independent"><h2>ここから先は自主学習です</h2><p>{beyond}</p></section>
+          <section id="roadmap-history"><h2>教材の更新履歴</h2>
+            <ul>{changes.map(p=><li>{p}</li>)}</ul>
+            <a href={historyUrl}>GitHubの更新履歴</a> ／ <a href={repo+'/branches'}>ブランチ一覧</a>
+          </section>
+          <section id="roadmap-license"><h2>ソース公開と利用条件</h2>
+            <p>対象は教材本文、AIへの指示、進捗管理を含む教材専用コードです。「しゅうの物置」全体には適用しません。</p>
+            <p>政治的利用と、教材の販売・有料講座などの有料化は例外なく禁止します。その他の営利利用には私の事前の個別許可が必要です。</p>
+            <p>学校や塾などの限られた組織内で無料で使い、外部へ再配布しない場合は、改変してもソースを公開する必要はありません。営利目的なら事前許可が必要です。</p>
+            <p>公開・再配布する場合は直前の改変元の名称とURLを明記し、教材とソースを無料で公開して、同じ条件で次の人の改変・再配布を認めてください。派生版では原版のアンケートを引き継がないでください。</p>
+            <a href={termsUrl}>利用条件の全文と対象ファイル</a> ／ <a href={repo+'/tree/main/src'}>ソースコード</a>
+          </section>
         </div>
       </article>
       <ArticleConnections current={article} allArticles={articles} />
