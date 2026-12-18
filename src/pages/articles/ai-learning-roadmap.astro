@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { surveyUrl } from '../../lib/ai-learning-roadmap';
 import ArticleTags from '../../components/ArticleTags.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import ArticleConnections from '../../components/ArticleConnections.astro';
@@ -126,6 +127,9 @@ if (!article) throw new Error('記事データが見つかりません。');
           <section id="roadmap-completion" aria-labelledby="roadmap-completion-title">
             <h2 id="roadmap-completion-title">本編はここで修了です</h2>
             {completionGuide.map(p=><p>{p}</p>)}
+            <h3>任意アンケート｜学習の振り返り</h3>
+            <p>参加する場合は、学習に使ったチャットで「振り返りをしたい」と伝えてください。AIが感想を聞き取り、対応環境では入力も担当します。回答しなくても修了に影響はありません。</p>
+            <p><a href={surveyUrl}>Googleフォームで設問を確認する</a>。送信すると、回答とGoogleアカウントの確認済みメールアドレスが作成者に届きます。回答の照合と教材改善に使用します。</p>
           </section>
           <section id="roadmap-extras" aria-labelledby="roadmap-extras-title">
             <span class="roadmap-label">OPTIONAL / ＋α</span>
