@@ -24,6 +24,15 @@ if (root) {
   }
   function update() {
     const done = tasks.filter(t=>t.checked).length;
+    const boundary = root.querySelector('#chapter-6')!;
+    const first = tasks.filter(t => !!(t.compareDocumentPosition(boundary) & Node.DOCUMENT_POSITION_FOLLOWING));
+    [first, tasks.slice(first.length)].forEach((group,i)=>{
+      const count = group.filter(t=>t.checked).length;
+      const bar = root.querySelector<HTMLProgressElement>('#part-bar-'+i)!;
+      bar.max = group.length;
+      bar.value = count;
+      root.querySelector('#part-label-'+i)!.textContent = (i ? '後半' : '前半')+'　'+count+' / '+group.length+'課題（'+Math.round(count/group.length*100)+'%）';
+    });
     progress.max = tasks.length;
     progress.value = done;
     progressText.textContent = `${done} / ${tasks.length}課題をチェック（${Math.round(done/tasks.length*100)}%）`;
@@ -95,7 +104,7 @@ if (root) {
     const completed = tasks.filter(t=>t.checked).map(t=>`- ${t.closest('label')!.textContent!.trim()}`);
     const next = tasks.find(t=>!t.checked);
     const nextLabel = next?.closest('label')?.textContent?.trim() ?? '本編の全課題をチェック済み。成果物と到達基準、未実施の技能を確認し、本編修了を伝える。教材とGitHubの更新を確認し、本編の任意アンケートを未案内の場合だけ案内する。その後、＋α編は任意と明示し、続けたいか尋ねる。チェックだけで修了とは断定しない。';
-    const text = `${startPrompt}\n\n【学習の引き継ぎ】\n教材版：${roadmap.updated}\n教材：${articleUrl}\n本文：${materialUrl}\n以下は学習者の自己記録で、AIによる実行確認済みという意味ではありません。\n\nチェック済み課題（${completed.length}/${tasks.length}）：\n${completed.join('\n')||'なし'}\n\n成果物・検証・未実施の技能のメモ：\n${notes.value||'未記入。成果物と実際に試した内容を質問してください。'}\n\n次の課題の候補（未チェック順）：\n${nextLabel}\n\nまず利用サービス・プラン・使える道具と既習内容を確認し、成果物を見て適切な再開位置を決めてください。前のチャットの接続・資料・権限は利用できると仮定しないでください。`;
+    const text = `${startPrompt}\n\n【学習の引き継ぎ】\n教材版：${roadmap.updated}\n教材：${articleUrl}\n本文：${materialUrl}\n以下は学習者の自己記録で、AIによる実行確認済みという意味ではありません。\n\nチェック済み課題（${completed.length}/${tasks.length}）：\n${completed.join('\n')||'なし'}\n\n成果物・検証・未実施の技能のメモ：\n${notes.value||'未記入。成果物と実際に試した内容を質問してください。'}\n\n次の課題の候補（未チェック順。後半の候補は続行の同意を意味しません。前半修了時は必ず本人の希望を確認してください）：\n${nextLabel}\n\nまず利用サービス・プラン・使える道具と既習内容を確認し、成果物を見て適切な再開位置を決めてください。前のチャットの接続・資料・権限は利用できると仮定しないでください。`;
     void copy(text,'引き継ぎ文をコピーしました。メモに個人情報がないか確認してから、別のチャットへ渡してください。');
   });
   window.addEventListener('storage',event=>{
@@ -104,3 +113,17 @@ if (root) {
     catch { message('別タブの記録を読み込めませんでした。'); }
   });
 }
+
+document.querySelectorAll<HTMLFormElement>('form[data-reflection]').forEach(form=>{
+  form.querySelector('button')!.disabled=false;
+  form.addEventListener('submit',event=>{
+    event.preventDefault();
+    const data=new FormData(form);
+    const part=form.dataset.reflection;
+    const link=document.createElement('a');
+    link.download='振り返り-'+part+'.txt';
+    link.href=URL.createObjectURL(new Blob(['【'+part+'】'+data.get('result')+'\n追加説明の希望：'+(data.get('help')||'記載なし')],{type:'text/plain;charset=utf-8'}));
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href),10000);
+  });
+});

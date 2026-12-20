@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { surveyUrl, extraSurveyUrl, privacy, changes, historyUrl, termsUrl, repo, beyond, assessment, reread } from '../../lib/ai-learning-roadmap';
+import { firstStop, googleSteps, laptop, surveyUrl, extraSurveyUrl, privacy, changes, historyUrl, termsUrl, repo, beyond, assessment, reread } from '../../lib/ai-learning-roadmap';
 import ArticleTags from '../../components/ArticleTags.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import ArticleConnections from '../../components/ArticleConnections.astro';
@@ -55,7 +55,7 @@ if (!article) throw new Error('記事データが見つかりません。');
           <p class="roadmap-feedback" id="roadmap-feedback" role="status" aria-live="polite"></p>
           <div id="roadmap-copy-fallback" hidden><label for="roadmap-copy-text">自動コピーが使えません。下の選択済みテキストを手動でコピーしてください。</label><textarea id="roadmap-copy-text" rows="8" readonly></textarea></div>
           <details class="roadmap-teacher-material"><summary>AI講師向けの教材本文・確認用（学習者は読む必要ありません）</summary>
-          <section aria-labelledby="roadmap-instructions"><h2 id="roadmap-instructions">AI講師への進行指示</h2><pre id="roadmap-start-prompt" tabindex="0">{startPrompt}</pre></section>
+          <section aria-labelledby="roadmap-instructions"><h2 id="roadmap-instructions">AI講師への進行指示</h2><p>講師役を頼むときに、自分で選んでAIに渡す指示です。</p><pre id="roadmap-start-prompt" tabindex="0">{startPrompt}</pre></section>
           <section aria-labelledby="roadmap-voice"><h2 id="roadmap-voice">音声入力も使う</h2>{voiceGuide.map(p=><p>{p}</p>)}<p class="roadmap-source-note">確認先：<a href={sources[11].url}>音声入力と送信前の編集</a></p></section>
           <section aria-labelledby="roadmap-about"><h2 id="roadmap-about">AIの使い道を、自分で見つけるために</h2>
             {intro.map(p => <p>{p}</p>)}
@@ -68,15 +68,17 @@ if (!article) throw new Error('記事データが見つかりません。');
             <p>練習には、この教材のために作った<a href="/materials/ai-practice-note.txt" download>架空の練習用ノート</a>と<a href="/materials/ai-practice-expenses.csv" download>架空の支出CSV</a>を使えます。ノートはブラウザでPDFに保存したり、自分で読み上げて録音したりして練習できます。実際の講義資料や講義の文字起こしは用意しなくて構いません。</p>
             <p>{environmentNote}</p>
           </section>
-          <nav class="roadmap-toc" aria-labelledby="roadmap-toc-title"><h2 id="roadmap-toc-title">全11章のロードマップ</h2>
-            <ol start="0">{roadmap.chapters.map(c => <li><a href={`#chapter-${c.number}`}><span>第{c.number}章</span>{c.title}</a></li>)}</ol>
+          <nav class="roadmap-toc" aria-labelledby="roadmap-toc-title"><h2 id="roadmap-toc-title">3部構成のロードマップ</h2>
+            <h3>本編前半｜AIを使いこなす</h3><ol start="0">{roadmap.chapters.slice(0,6).map(c => <li><a href={`#chapter-${c.number}`}><span>第{c.number}章</span>{c.title}</a></li>)}</ol>
+<h3>本編後半｜AIに作業を任せる</h3><ol start="6">{roadmap.chapters.slice(6).map(c => <li><a href={`#chapter-${c.number}`}><span>第{c.number}章</span>{c.title}</a></li>)}</ol><a href="#roadmap-extras">＋α編｜自分専用のAI環境を作る（任意）</a>
             <a href="#roadmap-evaluation">評価基準と引き継ぎ</a>
           </nav>
           <section class="roadmap-progress" aria-labelledby="roadmap-progress-title">
-            <h2 id="roadmap-progress-title">本編の学習記録</h2>
-            <p>チェックと進捗率は本編の64課題だけが対象です。＋α編は任意で、本編修了後に希望する項目を選びます。＋α編の記録は下のメモに残せます。</p>
+            <h2 id="roadmap-progress-title">前半・後半の学習記録</h2>
+            <p>前半と後半を別々に集計し、両方を一つのファイルに保存します。＋α編は任意で、本編修了後に希望する項目を選びます。＋α編の記録は下のメモに残せます。</p>
             <p id="roadmap-progress-text" role="status" aria-live="polite">JavaScriptを有効にすると課題のチェックと進捗保存が使えます。</p>
-            <progress id="roadmap-progress-bar" value="0" max="100" aria-label="課題の完了率"></progress>
+            {["前半","後半"].map((part,i)=><div><strong id={`part-label-${i}`}>{part}</strong><progress id={`part-bar-${i}`} max="100" value="0" aria-label={part}></progress></div>)}
+<progress id="roadmap-progress-bar" value="0" max="100" aria-label="課題の完了率"></progress>
             <p id="roadmap-storage-note">チェックは作業の自己記録です。到達基準を満たしたかは、成果物と検証記録で別に確認してください。記録はこのブラウザに保存され、AIのチャットとは自動同期しません。</p>
             <label for="roadmap-notes">成果物・検証・未実施の技能のメモ</label>
             <textarea id="roadmap-notes" rows="5" maxlength="6000" disabled placeholder="例：第2章の比較表を保存。価格は販売元で確認。第7章の自動登録は機能が使えず未実施。個人情報は記入しないでください。"></textarea>
@@ -90,9 +92,22 @@ if (!article) throw new Error('記事データが見つかりません。');
           </section>
           <noscript><p>本文、目次、プロンプト、Markdown教材はJavaScriptなしでも利用できます。課題の記録はノートなどに残してください。</p></noscript>
           {roadmap.chapters.map(c => <>
+            {c.number===0 && <h2>本編前半｜AIを使いこなす</h2>}
+            {c.number===6 && <section id="first-end"><h2>本編前半はここで修了です</h2><p>発表で使った情報をどう確かめましたか。自分で直した点を一つ記録したら、ここで終えても構いません。</p>
+            <p>{firstStop}</p>
+            <h3>前半の修了アンケート（任意）</h3>
+<details><summary>前半の回答を作る（任意）</summary>
+<form data-reflection="前半">
+<p>この下書きは端末内だけで作ります。個人情報を含めず、共有する場合は保存した内容を確認してフォームの08に転記してください。</p>
+<p><label>どの情報をどう確かめましたか？<br/><textarea name="result" required rows="3" style="width:100%"></textarea></label></p>
+<p><label>次回、説明がほしいところ（任意）<br/><textarea name="help" rows="2" style="width:100%"></textarea></label></p>
+<button type="submit" disabled>前半の回答を保存する</button>
+</form></details><p>「前半を振り返りたい」とAIに伝え、役立った確認方法をまとめます。<a href={surveyUrl}>前半の回答を開く</a>。08の冒頭に【前半】と記入してください。送信すると回答と確認済みメールアドレスが作成者に届きます。回答の照合と教材改善に使います。</p>
+            <h2>本編後半｜AIに作業を任せる</h2><h3>パソコンを閉じたらどうなる？</h3><p>{laptop}</p><a href="#chapter-7">予定管理から始める（第7章）</a></section>}
             <section id={`chapter-${c.number}`} class="roadmap-chapter" data-chapter={c.number} aria-labelledby={`chapter-title-${c.number}`}>
               <span class="roadmap-label">CHAPTER {String(c.number).padStart(2,'0')}</span>
               <h2 id={`chapter-title-${c.number}`}>第{c.number}章：{c.title}</h2>
+              <h3>Google版の進め方</h3><p>{googleSteps[c.number]}</p>
               <h3>学習目標</h3><p>{c.goal}</p>
               <h3>習得する知識・技能</h3><ul>{c.knowledge.map(p => <li>{p}</li>)}</ul>
               <h3>AIを用いた実演</h3><ol>{c.demo.map(p => <li>{p}</li>)}</ol>
@@ -131,11 +146,18 @@ if (!article) throw new Error('記事データが見つかりません。');
             <p>チェックしただけでは、AIは成果物を確認できません。接続済みアカウント、権限、添付資料が新しいチャットへ自動で移るとも限りません。使える機能を確認し、必要な資料を改めて渡して再開します。</p>
           </section>
           <section id="roadmap-completion" aria-labelledby="roadmap-completion-title">
-            <h2 id="roadmap-completion-title">本編はここで修了です</h2>
+            <h2 id="roadmap-completion-title">本編後半はここで修了です</h2>
             {completionGuide.map(p=><p>{p}</p>)}
-            <h3>任意アンケート｜本編の振り返り</h3>
-            <p>参加する場合は、学習に使ったチャットで「振り返りをしたい」と伝えてください。AIが感想を聞き取り、対応環境では入力も担当します。回答しなくても修了に影響はありません。</p>
-            <p><a href={surveyUrl}>本編修了用のGoogleフォーム</a>。送信すると、回答とGoogleアカウントの確認済みメールアドレスが作成者に届きます。回答の照合と教材改善に使用します。</p>
+            <h3>任意アンケート｜後半の振り返り</h3>
+<details><summary>後半の回答を作る（任意）</summary>
+<form data-reflection="後半">
+<p>この下書きは端末内だけで作ります。個人情報を含めず、共有する場合は保存した内容を確認してフォームの08に転記してください。</p>
+<p><label>AIに任せた作業をどう検証しましたか？<br/><textarea name="result" required rows="3" style="width:100%"></textarea></label></p>
+<p><label>次回、説明がほしいところ（任意）<br/><textarea name="help" rows="2" style="width:100%"></textarea></label></p>
+<button type="submit" disabled>後半の回答を保存する</button>
+</form></details>
+            <p>参加する場合は、学習に使ったチャットで「後半を振り返りたい」と伝えてください。AIが感想を聞き取り、対応環境では入力も担当します。回答しなくても修了に影響はありません。</p>
+            <p><a href={surveyUrl}>後半の回答を開く</a>。08の冒頭に【後半】と記入し、任せた作業と自分で確認した点をまとめます。再回答できない場合は前の回答を残し、今回の回答を手元に保存してください。送信すると、回答とGoogleアカウントの確認済みメールアドレスが作成者に届きます。回答の照合と教材改善に使用します。</p>
           </section>
           <section id="roadmap-extras" aria-labelledby="roadmap-extras-title">
             <span class="roadmap-label">OPTIONAL / ＋α</span>
@@ -155,10 +177,17 @@ if (!article) throw new Error('記事データが見つかりません。');
           </details>
           <section id="roadmap-surveys" aria-labelledby="survey-title">
             <h2 id="survey-title">学習を終えた方へ</h2>
+<details><summary>＋αの回答を作る（任意）</summary>
+<form data-reflection="＋α">
+<p>この下書きは端末内だけで作ります。個人情報を含めず、共有する場合は保存した内容を確認してフォームの08に転記してください。</p>
+<p><label>どんな仕組みを次も使いたいですか？<br/><textarea name="result" required rows="3" style="width:100%"></textarea></label></p>
+<p><label>次回、説明がほしいところ（任意）<br/><textarea name="help" rows="2" style="width:100%"></textarea></label></p>
+<button type="submit" disabled>＋αの回答を保存する</button>
+</form></details>
             <p>振り返りは任意です。学習したチャットで「振り返りをしたい」と伝えると、AIが感想を聞き取り、対応環境ではフォームに入力します。入力前と送信前に内容を確認できます。</p>
             <ul>
-              <li><a href={surveyUrl}>本編を修了した方のアンケート</a></li>
-              <li><a href={extraSurveyUrl}>＋α編をすべて終えた方のアンケート</a>（追加で学んだことだけ）</li>
+              <li><a href="#first-end">前半のアンケート</a></li><li><a href="#roadmap-completion-title">後半のアンケート</a></li>
+              <li><a href={extraSurveyUrl}>＋α編で選んだ項目を終えた方のアンケート</a>（追加で学んだことだけ）</li>
             </ul>
             {privacy.map(p=><p>{p}</p>)}
             <p>最後のGitHub欄は任意です。アカウントが分かるため、私が見てもよい公開リポジトリだけをお知らせください。URLの提出だけで作品を掲載することはありません。</p>
