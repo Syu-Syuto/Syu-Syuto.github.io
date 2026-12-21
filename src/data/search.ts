@@ -2,6 +2,14 @@
 // 作品を追加・改名したときは、この一覧も更新する。
 export const worksSearchEntries = [
   {
+    title: 'fetch-tgu-lco（学芸大のシラバス取得ツール）',
+    excerpt: '東京学芸大学の公開シラバスから、空き教室検索用の時間割と教室一覧を作る2026年度向けの非公式Pythonツール。',
+    tags: ['東京学芸大学', '空き教室検索', '情報系', 'ツール制作'],
+    keywords: '学芸大 Live Campus One LCO シラバス 時間割 教室 データ更新 Python JSON',
+    href: '/works/#fetch-tgu-lco',
+    icon: 'grid',
+  },
+  {
     title: 'Task Pocket',
     excerpt: 'カテゴリーで課題を整理し、締切・状態・メモを管理する個人用課題帳。GoogleログインでスマホとPCを同期できます。',
     tags: ['そのほか', '課題管理', '情報系', 'ツール制作'],
