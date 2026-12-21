@@ -2,6 +2,14 @@
 // 作品を追加・改名したときは、この一覧も更新する。
 export const worksSearchEntries = [
   {
+    title: '大学生のための生成AI活用ロードマップ',
+    excerpt: 'AIを講師役に、情報の確認や発表資料づくりから予定管理、ツール制作までを練習できる大学生向けの教材です。',
+    tags: ['教育・学習', '生成AI'],
+    keywords: '生成AI学習ロードマップ ChatGPT Gemini Claude Codex 調査 資料作成',
+    href: '/works/#ai-learning-roadmap',
+    icon: 'grid',
+  },
+  {
     title: 'fetch-tgu-lco（学芸大のシラバス取得ツール）',
     excerpt: '東京学芸大学の公開シラバスから、空き教室検索用の時間割と教室一覧を作る2026年度向けの非公式Pythonツール。',
     tags: ['東京学芸大学', '空き教室検索', '情報系', 'ツール制作'],
