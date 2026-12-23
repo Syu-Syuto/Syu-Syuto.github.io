@@ -21,6 +21,16 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    slug: 'making-of-tokitsuzuri',
+    title: '時綴を作った話',
+    excerpt: '写真を曲に合わせて並べるスライドショー制作ツール、時綴を作った話。',
+    publishedAt: '2026-12-24',
+    publicationOrder: 1,
+    tags: ['ツール制作', '情報系'],
+    image: '/images/tokitsuzuri.ico',
+    imageAlt: '時綴のアプリアイコン',
+  },
+  {
     slug: 'ai-learning-roadmap',
     title: '大学生のための生成AI活用ロードマップ',
     excerpt: 'ChatGPTを基本に、対話・調査から制作・開発・外部連携・自動化まで。AIを講師役に、自分で使い道を見つけるための全11章の教材です。',
