@@ -1,0 +1,28 @@
+{
+  "name": "学芸大生向けツール",
+  "short_name": "学芸大ツール",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#fffdf4",
+  "background_color": "#fffdf4",
+  "icons": [
+    {
+      "src": "./icon192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "https://syu-syuto.github.io/gakugei-tools/manifest.webmanifest"
+    }
+  ]
+}
