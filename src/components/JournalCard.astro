@@ -1,4 +1,5 @@
 ---
+import ArticleTags from './ArticleTags.astro';
 import type { Article } from '../data/articles';
 import '../styles/journal.css';
 
@@ -20,15 +21,15 @@ function getArticleColor(slug: string): string {
 ---
 <article class="journal-card" hidden={hidden} style={`--journal-card-color: ${getArticleColor(article.slug)}`}>
   <span class="journal-card__tape" aria-hidden="true"></span>
-  <a href={`/articles/${article.slug}/`}>
+  <div class="journal-card__body">
     <div class="journal-card__meta"><span class="journal-card__number">{pinned ? '固定' : String(index + 1).padStart(2, '0')}</span><time datetime={article.publishedAt}>{article.publishedAt.replaceAll('-', '.')}</time>{article.draft && <span class="journal-card__draft">下書き</span>}</div>
     <div class="journal-card__main">
       <div class="journal-card__photo"><img src={article.image} alt={article.imageAlt} width="1312" height="900" loading="lazy" /></div>
       <div class="journal-card__copy">
-        <h3>{article.title}</h3>
+        <h3><a href={`/articles/${article.slug}/`}>{article.title}</a></h3>
         <p>{article.excerpt}</p>
-        <div class="journal-card__bottom"><div class="journal-tags">{article.tags.map((tag) => <span class="journal-tag">{tag}</span>)}</div><strong>続きを読む <span aria-hidden="true">→</span></strong></div>
+        <div class="journal-card__bottom"><ArticleTags tags={article.tags} /><strong>続きを読む <span aria-hidden="true">→</span></strong></div>
       </div>
     </div>
-  </a>
+  </div>
 </article>

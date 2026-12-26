@@ -8,6 +8,7 @@ const staticPages = [
   '/photos/',
   '/wishlist/',
   '/about/',
+  '/about-site/',
 ];
 
 const escapeXml = (value: string) => value

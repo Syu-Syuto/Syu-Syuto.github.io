@@ -61,16 +61,24 @@ const defaultCount = displayCounts[0];
     status.textContent = `全${cards.length}件中 ${shown}件を表示`;
   };
 
-  selector.addEventListener('change', () => showCards(batchSize()));
+  function rememberList() {
+    history.replaceState({ ...history.state, articleList: { shown, size: selector.value } }, '');
+  }
+  selector.addEventListener('change', () => {
+    showCards(batchSize());
+    rememberList();
+  });
   loadMore.addEventListener('click', () => {
     const firstNewCard = cards[shown];
     showCards(shown + batchSize());
+    rememberList();
     firstNewCard?.querySelector('a')?.focus();
   });
-  window.addEventListener('pageshow', (event) => {
-    if (!event.persisted) showCards(batchSize());
-  });
-  showCards(batchSize());
+  const saved = history.state?.articleList;
+  if (saved && [...selector.options].some(option => option.value === saved.size)) {
+    selector.value = saved.size;
+  }
+  showCards(Number.isInteger(saved?.shown) && saved.shown > 0 ? saved.shown : batchSize());
   options.hidden = false;
 </script>
 <style>

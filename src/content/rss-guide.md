@@ -32,7 +32,7 @@ URLをブラウザで直接開くと、文字や記号がずらっと出るこ�
 
 登録後、一覧に「しゅうの物置の記事」と最近の記事が表示されれば完了です。あとはFeedlyを開いたときに、新着記事を確認できます。画面の名前や配置は、使う端末やサービスの更新で変わることがあります。
 
-手順の参考：[Feedly公式の登録案内](https://docs.feedly.com/article/288-how-can-i-follow-a-feed-in-my-feedly-account)
+手順の参考：[Feedly公式の登録案内](https://docs.feedly.com/docs/follow-sources)
 
 ## すでにRSSリーダーを使っている方へ
 
