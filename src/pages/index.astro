@@ -54,6 +54,11 @@ const homeArticles = [...pinnedArticles, ...recentArticles.filter(article => !pi
     </section>
 
     <div class="paper-surface">
+      <a class="campus-link" href="/gakugei-tools/">
+        <strong>学芸大生向けツール</strong>
+        <span>空き教室検索、めしマップ、PC手帳など</span>
+        <b aria-hidden="true">→</b>
+      </a>
       <section class="feature-doors" aria-label="サイトの案内">
         {cards.map((card) => <a class="door-card" href={card.href}>
           <div class="door-card__heading">
@@ -133,6 +138,30 @@ const homeArticles = [...pinnedArticles, ...recentArticles.filter(article => !pi
   })();
 </script>
 <style>
+  .campus-link {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 20px;
+    max-width: 1216px;
+    width: calc(100% - 40px);
+    margin: 0 auto 16px;
+    padding: 14px 20px;
+    border-left: 5px solid #50826b;
+    background: #e4eddc;
+    color: #192d49;
+    text-decoration: none;
+  }
+  .campus-link strong { font: 700 1.2rem/1.5 "UD Digi Kyokasho NP-R", "Yu Mincho", serif; }
+  .campus-link span { font-size: .85rem; }
+  .campus-link b { font-size: 1.35rem; }
+  .campus-link:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+  .campus-link:focus-visible { outline: 3px solid #34475a; outline-offset: 3px; }
+  @media (max-width: 680px) {
+    .campus-link { grid-template-columns: 1fr auto; gap: 3px 6px; padding: 12px; }
+    .campus-link b { grid-area: 1 / 2 / 3; }
+    .campus-link span { font-size: .75rem; }
+  }
   .home-articles { min-height: 0; background: transparent; }
   .home-articles__actions { margin-top: 28px; text-align: center; }
   .desk-hero__rss { display: flex; flex-direction: column; justify-content: center; gap: .6em; text-decoration: none; }
